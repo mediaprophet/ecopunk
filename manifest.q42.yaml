@@ -1,0 +1,76 @@
+%YAML 1.2
+---
+"@context":
+  q42: "https://qualia.io/ontology/q42#"
+  eco: "https://qualia.io/ontology/ecopunk#"
+  spc: "https://ns.webcivics.net/social-permissive-commons/"
+"@id": "urn:qualia:ecopunk:repository:manifest:v2"
+"@type": "eco:BiosphereAssetRepository"
+schema: "yaml-ld-q42/v2"
+repository_id: "ecopunk"
+title: "Ecopunk — Biosphere Content, Taxa & Study-Site Asset Repository"
+role: "pure-biosphere-content-and-study-site-assets"
+license: "CC-BY-NC-ND-4.0"
+copyright: "Copyright (c) 2026 Timothy Charles Holborn"
+author_did: "did:q42:person:timothy-holborn"
+region: "Australian East Coast & Snowy Mountains Corridor"
+
+ecosystem_engine_owners:
+  note: "Ecopunk is a pure content, taxa, DEM, ontology, VibeScript, and model-dossier repository. All authoring, terrain/corridor, substrate-packing, and runtime rendering engines reside in external ecosystem repositories."
+  authoring_and_production_studio: "Poet / Webizen AI Synth (C:/github/synth) & hypermedia-production (C:/github/hypermedia-production)"
+  database_and_symbolic_substrate: "QualiaDB (C:/github/qualiaDB)"
+  gpu_and_rendering_engine: "Etalon (C:/github/etalon)"
+
+multi_scale_layers:
+  - L0Continuum
+  - L1RigidArticulatedPgaXpbd
+  - L2SoftBodyFluid
+  - L3MolecularChemical
+  - L4CellularBiological
+  - L5EcologicalGeomorphic
+  - L6QuantumPhysics
+
+declarative_catalogs:
+  flora_catalog:
+    path: "data/catalogs/east_coast_flora_305.json"
+    schema: "qualia.biosphere.flora-catalog/v1"
+    count: 305
+  fauna_catalog:
+    path: "data/catalogs/east_coast_fauna_164.json"
+    schema: "qualia.biosphere.fauna-catalog/v1"
+    count: 164
+  study_sites_manifest:
+    path: "data/catalogs/east_coast_study_sites.q42.yaml"
+    schema: "yaml-ld-q42/v2"
+    count: 8
+
+geospatial_and_dem_assets:
+  talbingo_dem_128: "data/geospatial/talbingo_128x128_elev_mm.bin"
+  talbingo_dem_64: "data/geospatial/talbingo_64x64_elev_mm.bin"
+  sectors_terrain: "data/geospatial/sectors_terrain.json"
+  field_studio_atlas_q42: "data/geospatial/field-studio-atlas.q42"
+
+ontologies_and_vaults:
+  biocultural_stewardship: "data/ontologies/biocultural_stewardship.ttl"
+  east_coast_taxa: "data/ontologies/east_coast_taxa.ttl"
+  east_coast_flora_100: "data/ontologies/east_coast_flora_100.ttl"
+  east_coast_fauna_64: "data/ontologies/east_coast_fauna_64.ttl"
+  field_studio_atlas: "data/ontologies/field-studio-atlas.ttl"
+  heliophysics_climate: "data/ontologies/heliophysics_climate.ttl"
+  subsurface_strata: "data/ontologies/subsurface_strata.ttl"
+
+taxa_entities:
+  - taxon: "corymbia-aparrerinja"
+    directory: "entities/taxa/corymbia-aparrerinja/"
+    ecology_q42: "entities/taxa/corymbia-aparrerinja/ecology.q42"
+    manifest_json: "entities/taxa/corymbia-aparrerinja/corymbia-aparrerinja-manifest.json"
+    vibe_script: "entities/taxa/corymbia-aparrerinja/corymbia-aparrerinja.vibe"
+    model_studies: "assets/models/corymbia-aparrerinja/README.md"
+  - taxon: "wallabia-bicolor"
+    directory: "entities/taxa/wallabia-bicolor/"
+    anatomical_review_source: "entities/taxa/wallabia-bicolor/swamp_wallaby_anatomical_r3.json"
+
+compiled_substrate_and_scripts:
+  terrain_dir: "assets/terrain/"
+  demo_dossier_dir: "assets/demo-rebuild-2026-10-29/"
+  vibe_dir: "vibe/"
