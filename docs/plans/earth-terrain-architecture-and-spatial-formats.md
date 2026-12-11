@@ -166,7 +166,7 @@ EMF Primitive [α, μ, σ] ──┼─── Sonic Projection ─────�
 
 #### Multi-Backend Kernel Synthesis via WGSL Forge:
 To prevent writing divergent, unmaintainable shader files across platforms, the converter is defined as a **parameterized mathematical kernel** in [`qualia-core-db/src/render/spectral_kernel.rs`](file:///c:/github/qualiaDB/crates/qualia-core-db/src/render/spectral_kernel.rs):
-1. **Naga Compilation to Target APIs:**
+1. **Prism Compilation to Target APIs:**
    - **Vulkan / SPIR-V:** Native desktop execution with explicit subgroup extensions and push constants.
    - **CUDA / PTX:** Workstation and HPC execution for high-density geophysical analysis and real-time fluid raymarching.
    - **WebGPU / WGSL:** Browser and cross-platform native execution using standardized 52-byte `EmfFieldCell` layouts.

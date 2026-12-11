@@ -37,7 +37,7 @@ path = "../../../qualiaDB/crates/qualia-core-db/tests/ten_d_opaque_preservation.
 
 [patch.crates-io]
 wgpu = { git = "https://github.com/mediaprophet/etalon.git", branch = "qualia-main" }
-naga = { git = "https://github.com/mediaprophet/etalon.git", branch = "qualia-main" }
+prism = { git = "https://github.com/mediaprophet/etalon.git", branch = "qualia-main" }
 
 [profile.dev]
 debug = 0

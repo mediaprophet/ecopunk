@@ -147,7 +147,7 @@ Inspect and reuse implemented work before specifying replacements.
 
 | ID | P | Proposed owner | Depends on | Work and required completion evidence |
 |---|---|---|---|---|
-| ECO-011 | P0 | dependency/integration owners | ECO-003 | Resolve the actual Etalon/wgpu/Naga family across Ecopunk, QualiaDB, Aether, Webizen, Chora and Craft consumers. Compare Git/local/registry sources, compatibility facade versions and features; report duplicates and incompatible device/type boundaries. |
+| ECO-011 | P0 | dependency/integration owners | ECO-003 | Resolve the actual Etalon/wgpu/Prism family across Ecopunk, QualiaDB, Aether, Webizen, Chora and Craft consumers. Compare Git/local/registry sources, compatibility facade versions and features; report duplicates and incompatible device/type boundaries. |
 | ECO-012 | P1 | Etalon/evidence owners | ECO-011 | Reconcile Etalon's 299 resolved TODOs and nine historically resolved gaps with current revision/evidence. Preserve valid passes, isolate changed/unsupported scopes, and avoid reimporting old bug lists as current defects. |
 | ECO-013 | P0 | Qualia/render integration | ECO-011, ECO-006 | Trace the actual native frame from application and HMC through scene/material/shader/pass/resource APIs into Etalon submission/presentation. Record dormant, bypassed and active capabilities; a dependency declaration alone cannot close this task. |
 | ECO-014 | P0 | Etalon/renderer owners | ECO-013 | Qualify required adapter/device/shader features and safe failures for the reference scene. Reuse existing validations; separate declared support from enabled/executed support. Keep HAL safety/validation contracts and unsupported-backend results truthful. |

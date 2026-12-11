@@ -96,7 +96,7 @@ def main():
     assert sha(lock) == previous['dependency_resolution']['lock_sha256'], 'Dependency lock changed'
     entries = tomllib.loads(lock.read_text())['package']
     selected = [{k: p.get(k) for k in ('name', 'version', 'source')}
-                for p in entries if p['name'] in ('etalon', 'wgpu', 'naga')]
+                for p in entries if p['name'] in ('etalon', 'wgpu', 'prism')]
     binary = ROOT / 'target/debug/poet.exe'
     report = {'scope': 'Fifteen selected image functions and their native authoring integration',
               'runs': runs, 'gpu_artifacts': files, 'isolated_offset_gpu_artifacts': offset_files,

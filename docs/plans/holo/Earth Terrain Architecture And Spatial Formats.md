@@ -230,7 +230,7 @@ EMF Primitive [α, μ, σ] ──┼─── Sonic Projection ─────�
 
 &nbsp;
 
-Defined in `qualia-core-db/src/render/spectral_kernel.rs` and compiled via Naga to **Vulkan (SPIR-V)**, **CUDA (PTX)**, **WebGPU (WGSL)**, and **Metal (MSL)**, keeping the 41-sample CIE 1931 ${2}^{\circ }$ Colour Matching Functions $(\bar{x},\bar{y},\bar{z})$ and HRTF tables entirely register- and workgroup-resident.
+Defined in `qualia-core-db/src/render/spectral_kernel.rs` and compiled via Prism to **Vulkan (SPIR-V)**, **CUDA (PTX)**, **WebGPU (WGSL)**, and **Metal (MSL)**, keeping the 41-sample CIE 1931 ${2}^{\circ }$ Colour Matching Functions $(\bar{x},\bar{y},\bar{z})$ and HRTF tables entirely register- and workgroup-resident.
 
 ## 3\. Multi-Agent Relativistic Time, Predicate Structures & Historical Manifolds
 
@@ -470,7 +470,7 @@ Let $\mathbf{F} = \partial \mathbf{x} / \partial \mathbf{X}$ be the local deform
 3. **Kernel `0x02` — Storybook Watercolor & Pigment Wash:** $$R_{\text{watercolor}}(\lambda) = R_{\text{KM}}(\lambda) + \frac{T_{\text{KM}}^2(\lambda) R_{\text{paper}}(\lambda)}{1 - R_{\text{KM}}(\lambda) R_{\text{paper}}(\lambda)} \cdot \left(1 - \beta_{\text{ring}} \|\nabla I_{\text{diff}}\|\right)$$
 4. **Kernel `0x03` — Technical / Holographic GPR Diagnostic HUD:** $$I_{\text{hud}} = I_{\text{base}} \cdot 0.25 + c_{\text{iso}} \exp\left(-\frac{\operatorname{fract}(z / \Delta z_{\text{contour}})^2}{2\sigma_w^2}\right) + c_{\text{gpr}} \left|\frac{\partial \sqrt{\varepsilon_{\text{eff}}^*}}{\partial z}\right|$$
 5. **Kernel `0x04` — Thermal & Hyperspectral Sensor Projection:** Evaluates Planck blackbody radiance $B(\lambda, T_{\text{surface}})$ and SWIR mineral absorption band ratios.
-6. **Pluggable `ObserverProjectionAbi` (`0x05..0xFF`):** Compiled via Naga from declarative `.q42`/`.vibe` modules with zero heap allocation and $\le 16\text{ KB}$ workgroup memory:
+6. **Pluggable `ObserverProjectionAbi` (`0x05..0xFF`):** Compiled via Prism from declarative `.q42`/`.vibe` modules with zero heap allocation and $\le 16\text{ KB}$ workgroup memory:
    ```wgsl
    fn project_observer_radiance(in: ObserverProjectionInput, lut: Q42ConstituentLutEntry) -> vec4<f32>;
    ```
@@ -625,7 +625,7 @@ pub struct M64PhaseJunctureRecord {
 
 ```
 c:\github\ecopunk\crates\ecopunk-terrain\
-├── Cargo.toml                        # Zero-heap runtime deps: bytemuck, wgpu, naga, blake3, crc32c
+├── Cargo.toml                        # Zero-heap runtime deps: bytemuck, wgpu, prism, blake3, crc32c
 └── src\
     ├── lib.rs                        # Crate root, SlgArena (42 MiB) & HypermediaGpuRing exports
     ├── container_m64\
@@ -647,7 +647,7 @@ c:\github\ecopunk\crates\ecopunk-terrain\
     │   ├── cdlod_horizon.rs          # Macro 2.5D quadtree LOD selector, Hermite skirts & vertex morphing
     │   ├── micro_voronoi.rs          # Near-field 3D Voronoi clast generator with hydrodynamic imbrication
     │   ├── cartoon_kinematics.rs     # 4-regime F_cartoon Jacobian, anharmonic Hamiltonian & wafer recovery
-    │   └── wgsl_forge.rs             # 5 Normative Observer Kernels (0x00..0x04) + Naga pluggable ABI
+    │   └── wgsl_forge.rs             # 5 Normative Observer Kernels (0x00..0x04) + Prism pluggable ABI
     ├── governor\
     │   ├── telemetry.rs              # NVML, DXGI, VK_EXT_memory_budget, Metal & wgpu::Limits samplers
     │   └── pid_arbitrator.rs         # LlmWorkloadPhase time-slicer (2.5ms ActiveDecode vs 12ms Idle)
@@ -755,7 +755,7 @@ pub struct FrameLockPacket {
 | :---- | :---- | :---- |
 | **1** | **Constituent LUT Capacity vs. Dynamic Paging** | **Three-Bank 16-KB LUT (§4.2):** Keep 256 entries $\times$ 64B \= 16 KB so `.m64` records retain 1-byte `u8` LUT indices and GPU L1 residency. **Bank 0 (`0x00..0x7F`, 128 slots)** is globally pinned for terrestrial minerals/fluids; **Bank 1 (`0x80..0xDF`, 96 slots)** pages dynamically per chunk boundary via a 6-KB async DMA upload keyed by `M64ChunkDirectoryEntry::lut_bank_epoch_id`; **Bank 2 (`0xE0..0xFF`, 32 slots)** buffers cross-boundary blends and $q>0$ reactions. |
 | **2** | **Strict Volume Conservation vs. Comedic Flattening** | **Parameterized Continuum Jacobian (§4.6.3):** Expose 2-bit `DeformationRegime` in `M64HoloEntityRecord::phase_attractor_mask[14..15]` and `NQuin::metadata[30..31]` governing $\det(\mathbf{F}) = \tilde{\lambda}\lambda^{-2\nu_{\text{cartoon}}}$ with singular-value floor $\tilde{\lambda} = \max(\lambda, \varepsilon_{\text{wafer}})$. `0b00` enforces strict $\det(\mathbf{F}) = 1$; `0b01` (*Slapstick Wafer*) sets $\nu_{\text{cartoon}} \in [0.0, 0.15], \varepsilon_{\text{wafer}} = 0.015$, preventing $10\times$ radial explosion and $\mathbf{F}^{-T}$ NaNs while storing the volume deficit $\Delta V$ in `M64PhaseJunctureRecord::action_integral_s` for spring-loaded re-inflation. |
-| **3** | **Standardization of NPR Projection Kernels** | **5 Normative Default Kernels \+ Open WGSL Forge ABI (§4.6.4):** Standardize `0x00` (Spectral PBR), `0x01` (Cel-Shaded Toon), `0x02` (Storybook Watercolor), `0x03` (Holographic/GPR HUD), and `0x04` (Planck Thermal/Hyperspectral) in the core spec, and expose `0x05..0xFF` via the zero-heap Naga-compiled `project_observer_radiance` WGSL ABI. |
+| **3** | **Standardization of NPR Projection Kernels** | **5 Normative Default Kernels \+ Open WGSL Forge ABI (§4.6.4):** Standardize `0x00` (Spectral PBR), `0x01` (Cel-Shaded Toon), `0x02` (Storybook Watercolor), `0x03` (Holographic/GPR HUD), and `0x04` (Planck Thermal/Hyperspectral) in the core spec, and expose `0x05..0xFF` via the zero-heap Prism-compiled `project_observer_radiance` WGSL ABI. |
 | **4** | **Biocultural Provenance & Unenclosed Commons** | **Zero-Blocker Engine \+ Passive `.q42` Provenance (§1.2, §4.6.5):** Keep all GPU structs (`Q42ConstituentLutEntry`) and `.m64` headers 100% dedicated to physics/graphics parameters (`thermal_props`, `optical_ior_sss`, `srid_geodetic_code`, `bao_root_hash_prefix`) with zero commercial/DRM blockers. Carry $w=5$ cultural attribution passively via existing 64-bit `provenance_did_hash` ($\mu$\-axis) and `.q42` `NQuin::predicate[8..15]` flags under a strict non-usury, open-commons baseline. |
 
 &nbsp;

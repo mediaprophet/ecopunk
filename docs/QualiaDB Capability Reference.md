@@ -1226,7 +1226,7 @@ DeonticLogic, N3Logic, LegalLogic, Agent, Sentinel, World, Orchestration, and ma
   `metamer.rs`, KTX2 texture pipeline (`texture_ktx2*.rs`, `texture_decode.rs`,
   `texture_ingestion.rs`, `texture_transcode.rs`, `cpu_texture_mips.rs`) — all with tests.
 - `terrain_seam_tests.rs`, `water_surface/`, `vegetation.rs`, `surface_authoring.rs`,
-  `temporal_producers.rs`, `telemetry.rs`, `naga_bridge.rs`/`naga_sanitize.rs` (WGSL
+  `temporal_producers.rs`, `telemetry.rs`, `prism_bridge.rs`/`prism_sanitize.rs` (WGSL
   validation/sanitization).
 - `hypermedia/` (`mod.rs` + `processors/audio.rs` WAV, `processors/image.rs` EXIF): asset/
   analytics/provenance/relationship graph descriptors — **cold-path** (alloc-friendly helpers);
@@ -1291,7 +1291,7 @@ Modules that exist under the subsystems above; all in `crates/qualia-core-db/src
 `wave_interference`, `quantum_bio`, `audio_mel`, `calculus`, `tensor_volume`,
 `hud_glass_blur`; `shaders/viewport/` (23 files: mesh, spectral, emf_volumetric, epistemic,
 holographic, ao, bloom, sun_shadow, surfel_instanced, acoustic_voxel_cone, water, sky,
-temporal_*); `shaders/wasm/` (the wasm-subset inference kernels). `naga_bridge.rs` validates
+temporal_*); `shaders/wasm/` (the wasm-subset inference kernels). `prism_bridge.rs` validates
 them.
 
 **Query & ingest machinery additions**

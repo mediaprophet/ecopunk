@@ -53,7 +53,7 @@ for key, name in [('baseline','parent-baseline-gpu.png'), ('grayscale','parent-g
 assert witness['gpu_png_sha256']['final'] == witness['gpu_png_sha256']['child']
 lock = Path('C:/github/poet/Cargo.lock')
 resolved = [dict(name=p['name'], version=p['version'], source=p.get('source','local/path'))
-            for p in tomllib.loads(lock.read_text(encoding='utf-8'))['package'] if p['name'] in ('etalon','wgpu','naga')]
+            for p in tomllib.loads(lock.read_text(encoding='utf-8'))['package'] if p['name'] in ('etalon','wgpu','prism')]
 deferred = json.loads((BASE / 'work/deferred-functionality.json').read_text(encoding='utf-8'))
 assert len(deferred['items']) == 15 and deferred['status'] == 'deferred_not_dispatched'
 report = {

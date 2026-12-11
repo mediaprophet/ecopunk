@@ -77,7 +77,7 @@ misrepresented as native no-JS proof or expanded into a second state engine.
 | Craft libraries/domain engines | Reusable extracted medium-specific editing, documents, codecs and capabilities under one `craft` directory; supply Poet controls/surfaces through shared contracts, not independent mandatory studio UIs. |
 | Vibe / native QApp hosts | Authored selection, inspection, orchestration, governed actions and presentation intent over public APIs. |
 | QualiaDB and custom libraries | Identifiers/graph queries, Q42/HMC/10D codecs, admission, state/journal, geometry, physics, rendering, audio and bounded resource services. Use the existing owning library rather than duplicating it in Ecopunk. |
-| Etalon GPU/dependency layer | Developed wgpu fork at `etalon`: graphics/compute API, validation/HAL, Naga and extended resource/forge/graph/tensor/render/WASM surfaces. Reconcile actual feature/consumer ownership with QualiaDB; qualify and extend it when the applied use-case reveals gaps. |
+| Etalon GPU/dependency layer | Developed wgpu fork at `etalon`: graphics/compute API, validation/HAL, Prism and extended resource/forge/graph/tensor/render/WASM surfaces. Reconcile actual feature/consumer ownership with QualiaDB; qualify and extend it when the applied use-case reveals gaps. |
 
 This map is a requirement allocation, not a claim that every seam is implemented.
 The [biosphere integration review](tech/biosphere-graph-spectra-and-streaming.md)

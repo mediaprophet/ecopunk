@@ -156,7 +156,7 @@ topology, rig/simulation, semantic graph, codecs and HMC resource admission.
 `qualia-core-db/src/poet_host/invoke/render/gpu.rs` exposes Vibe operations for
 adapter info, init, mesh/tensor upload, camera, picking, frame render and readback;
 `PortalGpu` is an existing render owner and the feature-gated WGSL Forge bridge
-already exists. Etalon's developed device/API, Naga/shader, resource and render
+already exists. Etalon's developed device/API, Prism/shader, resource and render
 owners remain the hardware/compiler layer. Use Etalon only through the exact
 resolved consumer API and enabled features; extend it only after the selected
 operation proves a shared capability missing or incorrect. Q42/HMC continues to

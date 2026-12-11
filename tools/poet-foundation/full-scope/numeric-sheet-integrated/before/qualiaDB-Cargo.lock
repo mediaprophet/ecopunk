@@ -4315,7 +4315,7 @@ dependencies = [
  "hashbrown 0.17.1",
  "js-sys",
  "log",
- "naga",
+ "prism",
  "profiling",
  "raw-window-handle",
  "smallvec",
@@ -4354,15 +4354,15 @@ dependencies = [
  "etalon-core-deps-linux-android-bsd",
  "etalon-core-deps-windows",
  "etalon-hal",
- "etalon-naga-bridge",
+ "etalon-prism-bridge",
  "etalon-sync",
  "etalon-types",
  "hashbrown 0.17.1",
  "indexmap 2.14.2",
  "log",
  "macro_rules_attribute",
- "naga",
- "naga-types",
+ "prism",
+ "prism-types",
  "num-traits",
  "profiling",
  "raw-window-handle",
@@ -4419,7 +4419,7 @@ dependencies = [
  "bytemuck",
  "cfg-if",
  "cfg_aliases",
- "etalon-naga-bridge",
+ "etalon-prism-bridge",
  "etalon-sync",
  "etalon-types",
  "glow",
@@ -4431,8 +4431,8 @@ dependencies = [
  "libc",
  "libloading 0.8.9",
  "log",
- "naga",
- "naga-types",
+ "prism",
+ "prism-types",
  "ndk-sys 0.6.0+11769913",
  "objc2 0.6.5",
  "objc2-core-foundation",
@@ -4458,12 +4458,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "etalon-naga-bridge"
+name = "etalon-prism-bridge"
 version = "0.0.1"
 source = "git+https://github.com/mediaprophet/etalon.git?branch=qualia-main#ed0b671d8903e8e0d3f7a7f38fba5a0f6b4e08a6"
 dependencies = [
  "etalon-types",
- "naga",
+ "prism",
 ]
 
 [[package]]
@@ -4524,7 +4524,7 @@ dependencies = [
  "js-sys",
  "log",
  "macro_rules_attribute",
- "naga-types",
+ "prism-types",
  "raw-window-handle",
  "serde",
  "static_assertions",
@@ -4550,7 +4550,7 @@ dependencies = [
  "blake3",
  "bytemuck",
  "log",
- "naga",
+ "prism",
  "serde",
  "serde_json",
  "tempfile",
@@ -7952,7 +7952,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "naga"
+name = "prism"
 version = "0.0.1"
 source = "git+https://github.com/mediaprophet/etalon.git?branch=qualia-main#ed0b671d8903e8e0d3f7a7f38fba5a0f6b4e08a6"
 dependencies = [
@@ -7967,7 +7967,7 @@ dependencies = [
  "indexmap 2.14.2",
  "libm",
  "log",
- "naga-types",
+ "prism-types",
  "num-traits",
  "once_cell",
  "petgraph",
@@ -7978,7 +7978,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "naga-types"
+name = "prism-types"
 version = "0.0.1"
 source = "git+https://github.com/mediaprophet/etalon.git?branch=qualia-main#ed0b671d8903e8e0d3f7a7f38fba5a0f6b4e08a6"
 dependencies = [
@@ -11603,7 +11603,7 @@ dependencies = [
  "mikktspace",
  "minicbor",
  "mp4",
- "naga",
+ "prism",
  "num-bigint 0.5.1",
  "num_cpus",
  "nvml-wrapper",

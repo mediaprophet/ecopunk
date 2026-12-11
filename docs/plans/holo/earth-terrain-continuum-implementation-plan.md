@@ -75,7 +75,7 @@ When executing any task from this plan:
 | **10D Manifold Terrain Sections** | `crates/qualia-core-db/src/container_10d/` (`field_section.rs`, `mesh_section.rs`, `voxel_section.rs`) | Mounts regional `.10d` chunks from `.hmc` archives |
 | **Continuum Homogenization** | `crates/qualia-core-db/src/specialized_libs/physics_simulation/` (VRH, Drucker-Prager, Darcy, Exner, CRIM, Biot) | Calls homogenization kernels on soil constituent stacks |
 | **Cartoon Kinetics & Deformation** | `crates/qualia-core-db/src/specialized_libs/physics_simulation/cartoon_deformation.rs` | Applies cartoon bounds to Australian wildlife and avatars |
-| **Observer Projection Kernels** | `crates/qualia-core-db/src/wgsl_forge/` & `crates/webizen-render/` (5 normative kernels + Naga ABI) | Selects observer kernel mode (PBR, Toon, Watercolor) |
+| **Observer Projection Kernels** | `crates/qualia-core-db/src/wgsl_forge/` & `crates/webizen-render/` (5 normative kernels + Prism ABI) | Selects observer kernel mode (PBR, Toon, Watercolor) |
 | **Hardware Governor & Frame-Lock** | `crates/qualia-core-db/src/inference/thermal_telemetry.rs` & `render/gpu/frame_lock.rs` | Runs telemetry loop and multicasts 64B `FrameLockPacket` |
 | **Geospatial Data Ingestion** | Provides generic raster/point importers | `crates/ecopunk-terrain/src/geospatial/` (DEM GeoTIFFs, NSW Seamless Geology WMS, road/creek splines) |
 | **Ecological Specimen Loupe** | Provides generic 10D allometric growth solver | `crates/ecopunk-terrain/src/specimen/` (*Corymbia aparrerinja* bark albedo, Arrernte biocultural display) |
@@ -291,7 +291,7 @@ When executing any task from this plan:
 ### Task 2.3: Five Normative Observer Projection Kernels in `wgsl_forge`
 - **Target Repo & File:** `c:\github\qualiaDB\crates\qualia-core-db\src\wgsl_forge\observer_kernels.rs`
 - **Requirements:**
-  1. Implement and validate WGSL compute/fragment kernels via `naga`:
+  1. Implement and validate WGSL compute/fragment kernels via `prism`:
      - `0x00`: Spectral Cook-Torrance PBR + CIE 1931 XYZ color matching.
      - `0x01`: Cel-Shaded Toon with 3-tone register quantization and screen-space Sobel depth/normal inking.
      - `0x02`: Storybook Watercolor with 2-pass Kubelka-Munk paper diffusion and coffee-ring edge darkening.
@@ -373,6 +373,6 @@ When executing any task from this plan:
 | Milestone | Codebase Target | Gate Criteria |
 | :--- | :--- | :--- |
 | **Phase 1** | `qualiaDB` | All `.m64` modes (`0x00..0x03`), `ChunkDirectory`, 16-KB `BankedConstituentLut`, and `VOX0` section compile cleanly with 64B alignment and $100\%$ unit test pass rate. |
-| **Phase 2** | `qualiaDB` | SIMD micromechanics, 16B SVDAG CSG excavation, 4-regime cartoon deformation, and all 5 Naga WGSL kernels pass validation. |
+| **Phase 2** | `qualiaDB` | SIMD micromechanics, 16B SVDAG CSG excavation, 4-regime cartoon deformation, and all 5 Prism WGSL kernels pass validation. |
 | **Phase 3** | `ecopunk` | Real Geoscience Australia DEM GeoTIFF imported to Hilbert `.m64` tiles with NSW geology draping using `qualia_core_db`. |
 | **Phase 4** | `qualiaDB` + `ecopunk` | VRAM governor throttles during LLM decode; 600-screen dome packets multicast; Playwright headless visual receipts green. |
