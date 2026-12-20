@@ -48,6 +48,11 @@ declarative_catalogs:
     schema: "yaml-ld-q42/v2"
     count: 32
     validator: "scripts/validate_hero_materials.py"
+  procedural_dag_and_qac_profiles:
+    path: "materials/procedural_dag_and_qac_profiles.q42.yaml"
+    schema: "yaml-ld-q42/v2"
+    count: 32
+    validator: "scripts/validate_hero_materials.py"
   phase3_reference_vertical_slice:
     path: "vertical_slice/phase3_reference_vertical_slice.q42.yaml"
     schema: "yaml-ld-q42/v2"

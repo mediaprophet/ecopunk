@@ -48,6 +48,7 @@ MATERIALS_README_PATH = REPO_ROOT / "materials" / "README.md"
 VERTICAL_SLICE_PATH = REPO_ROOT / "vertical_slice" / "phase3_reference_vertical_slice.q42.yaml"
 HERO_MATERIALS_N3_PATH = REPO_ROOT / "materials" / "hero_materials_v19.n3"
 VERTICAL_SLICE_N3_PATH = REPO_ROOT / "vertical_slice" / "phase3_vertical_slice_v19.n3"
+DAG_QAC_PROFILES_PATH = REPO_ROOT / "materials" / "procedural_dag_and_qac_profiles.q42.yaml"
 
 MIN_HERO_MATERIALS = 30
 SPECTRAL_CONSERVATION_TOL = 1.0e-5
@@ -918,7 +919,237 @@ def validate_n3_exports(
     return triple_counts
 
 
-def run_negative_self_tests(master_doc: dict[str, Any], vs_doc: dict[str, Any]) -> tuple[int, int, list[str]]:
+_SCI_FLOAT_STR_RE = re.compile(r"^[+-]?\d+(?:\.\d+)?[eE][+-]?\d+$")
+
+
+def scan_stringified_scientific_floats(obj: Any, source_label: str, errors: list[str], path: str = "") -> None:
+    """Fail-closed guard catching YAML 1.1 unsigned scientific-notation literals parsed as str."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            scan_stringified_scientific_floats(v, source_label, errors, f"{path}.{k}")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            scan_stringified_scientific_floats(v, source_label, errors, f"{path}[{i}]")
+    elif isinstance(obj, str) and _SCI_FLOAT_STR_RE.match(obj.strip()):
+        errors.append(
+            f"YAML11-FLOAT-GUARD [{source_label}{path}]: scientific literal parsed as str ({obj!r}); use explicit +/- exponent or decimal"
+        )
+
+
+def validate_dag_qac_profiles(
+    dq_doc: dict[str, Any], by_id: dict[str, dict[str, Any]], errors: list[str]
+) -> dict[str, int]:
+    """Fail-closed validation of materials/procedural_dag_and_qac_profiles.q42.yaml (Phase 1c)."""
+    ctx = "dag_qac_profiles"
+    if not isinstance(dq_doc, dict):
+        errors.append(f"{ctx}: root must be a mapping")
+        return {}
+    validate_odrl(dq_doc.get("licensing_odrl"), ctx, errors)
+    scan_stringified_scientific_floats(dq_doc, ctx, errors)
+
+    arch = dq_doc.get("svt_pyramid_architecture")
+    if not isinstance(arch, dict):
+        errors.append(f"{ctx}: missing svt_pyramid_architecture")
+    else:
+        if arch.get("tile_px") != 256 or arch.get("gutter_px") != 4:
+            errors.append(f"{ctx}: svt_pyramid_architecture must specify tile_px=256, gutter_px=4")
+        if arch.get("master_height_normal_format") != "EXR_16BIT_HALF_LOSSLESS":
+            errors.append(f"{ctx}: master_height_normal_format must be EXR_16BIT_HALF_LOSSLESS")
+        if arch.get("streaming_pyramid_format") != "KTX2_UASTC":
+            errors.append(f"{ctx}: streaming_pyramid_format must be KTX2_UASTC")
+        if arch.get("master_sha256_immutable_across_tiers") is not True:
+            errors.append(f"{ctx}: master_sha256_immutable_across_tiers must be true")
+
+    profiles = dq_doc.get("profiles")
+    if not isinstance(profiles, list):
+        errors.append(f"{ctx}: 'profiles' must be a list")
+        return {}
+
+    seen_ids: set[str] = set()
+    infrasound_count = 0
+    ultrasound_count = 0
+    wind_coupled_count = 0
+    expected_tiers = (("H0", 512), ("H1", 1024), ("H3", 4096), ("H5", 16384))
+    core_foliar_ids = frozenset(
+        {
+            "eucalyptus_glaucous_leaf_saponin",
+            "casuarina_cladode_needles",
+            "riparian_sedge_blade",
+        }
+    )
+
+    for idx, prof in enumerate(profiles):
+        if not isinstance(prof, dict):
+            errors.append(f"{ctx}[{idx}]: profile entry must be a mapping")
+            continue
+        mid = prof.get("material_id")
+        pctx = f"{ctx}[{mid or idx}]"
+        if not isinstance(mid, str) or mid not in by_id:
+            errors.append(f"{pctx}: unknown material_id '{mid}' not in hero_materials_m64_spectral.q42.yaml")
+            continue
+        if mid in seen_ids:
+            errors.append(f"{pctx}: duplicate material_id")
+            continue
+        seen_ids.add(mid)
+        mat = by_id[mid]
+
+        if prof.get("numeric_matter_id") != mat["numeric_matter_id"]:
+            errors.append(f"{pctx}: numeric_matter_id mismatch vs hero catalog")
+        if prof.get("family") != mat["family"]:
+            errors.append(f"{pctx}: family mismatch vs hero catalog")
+        if prof.get("material_uri") != mat["@id"]:
+            errors.append(f"{pctx}: material_uri mismatch vs hero catalog")
+
+        # Validate SVT DAG tier budgets (strict monotonic H0 < H1 < H3 < H5)
+        svt = prof.get("svt_dag_target")
+        if not isinstance(svt, dict):
+            errors.append(f"{pctx}: missing svt_dag_target")
+        else:
+            if svt.get("dag_schema") != "qualia.material_dag/v1":
+                errors.append(f"{pctx}: dag_schema must be 'qualia.material_dag/v1'")
+            if svt.get("dag_seed") != mat["procedural_dag_recipe"]["seed"]:
+                errors.append(f"{pctx}: dag_seed mismatch vs hero catalog procedural_dag_recipe")
+            if svt.get("tile_px") != 256 or svt.get("gutter_px") != 4:
+                errors.append(f"{pctx}: svt_dag_target must specify tile_px=256, gutter_px=4")
+            if svt.get("master_height_normal_format") != "EXR_16BIT_HALF_LOSSLESS":
+                errors.append(f"{pctx}: svt_dag_target.master_height_normal_format must be EXR_16BIT_HALF_LOSSLESS")
+            if svt.get("streaming_pyramid_format") != "KTX2_UASTC":
+                errors.append(f"{pctx}: svt_dag_target.streaming_pyramid_format must be KTX2_UASTC")
+            if svt.get("master_sha256_immutable") is not True:
+                errors.append(f"{pctx}: svt_dag_target.master_sha256_immutable must be true")
+
+            tb = svt.get("tier_budgets")
+            if not isinstance(tb, dict):
+                errors.append(f"{pctx}: missing svt_dag_target.tier_budgets")
+            else:
+                prev_px = 0
+                prev_tiles = 0
+                prev_slots = 0
+                prev_vram = 0.0
+                for tier_key, expected_px in expected_tiers:
+                    t_entry = tb.get(tier_key)
+                    if not isinstance(t_entry, dict):
+                        errors.append(f"{pctx}: missing SVT tier '{tier_key}'")
+                        continue
+                    tpx = t_entry.get("target_px")
+                    ttot = t_entry.get("tiles_total")
+                    tslots = t_entry.get("resident_tile_slots")
+                    tvram = t_entry.get("vram_budget_mib")
+                    if isinstance(tpx, bool) or tpx != expected_px:
+                        errors.append(f"{pctx}.{tier_key}: target_px={tpx!r} != expected {expected_px}")
+                    if isinstance(ttot, bool) or not isinstance(ttot, int) or ttot <= prev_tiles:
+                        errors.append(f"{pctx}.{tier_key}: tiles_total={ttot!r} must strictly increase across H0<H1<H3<H5")
+                    if isinstance(tslots, bool) or not isinstance(tslots, int) or tslots <= prev_slots:
+                        errors.append(
+                            f"{pctx}.{tier_key}: resident_tile_slots={tslots!r} must strictly increase across H0<H1<H3<H5"
+                        )
+                    if not isinstance(tvram, float) or not math.isfinite(tvram) or tvram <= prev_vram:
+                        errors.append(
+                            f"{pctx}.{tier_key}: vram_budget_mib={tvram!r} must be native float strictly increasing across H0<H1<H3<H5"
+                        )
+                    if isinstance(tpx, int) and not isinstance(tpx, bool):
+                        prev_px = tpx
+                    if isinstance(ttot, int) and not isinstance(ttot, bool):
+                        prev_tiles = ttot
+                    if isinstance(tslots, int) and not isinstance(tslots, bool):
+                        prev_slots = tslots
+                    if isinstance(tvram, float) and math.isfinite(tvram):
+                        prev_vram = tvram
+                if prev_px != 16384:
+                    errors.append(f"{pctx}: final H5 target_px must reach 16384")
+
+        # Validate .qac aero-acoustic / modal profile
+        qac = prof.get("qac_acoustic_profile")
+        if not isinstance(qac, dict):
+            errors.append(f"{pctx}: missing qac_acoustic_profile")
+            continue
+        if qac.get("wave_domain") != "mechanical-acoustic-qac":
+            errors.append(f"{pctx}: qac wave_domain must be 'mechanical-acoustic-qac'")
+        if qac.get("static_audio_loop_prohibited") is not True:
+            errors.append(f"{pctx}: FAIL-CLOSED static_audio_loop_prohibited must be true")
+        if qac.get("zero_cpu_readback_required") is not True:
+            errors.append(f"{pctx}: qac zero_cpu_readback_required must be true")
+        if qac.get("transduction_predicate") != "qrel:transducesWaveBetween":
+            errors.append(f"{pctx}: qac transduction_predicate must be 'qrel:transducesWaveBetween'")
+        if not isinstance(qac.get("source_driver_uri"), str) or not qac["source_driver_uri"].startswith("did:q42:"):
+            errors.append(f"{pctx}: qac source_driver_uri must be valid did:q42 URI")
+        if not isinstance(qac.get("target_qac_stream_uri"), str) or not qac["target_qac_stream_uri"].startswith("did:q42:"):
+            errors.append(f"{pctx}: qac target_qac_stream_uri must be valid did:q42 URI")
+
+        fund = qac.get("fundamental_hz")
+        if not isinstance(fund, float) or not math.isfinite(fund) or fund <= 0.0:
+            errors.append(f"{pctx}: fundamental_hz={fund!r} must be native positive finite float")
+
+        bands = qac.get("formant_bands_hz")
+        qfs = qac.get("q_factors")
+        if not isinstance(bands, list) or len(bands) < 3:
+            errors.append(f"{pctx}: formant_bands_hz must have >= 3 modal frequencies")
+        elif not isinstance(qfs, list) or len(qfs) != len(bands):
+            errors.append(f"{pctx}: q_factors length must match formant_bands_hz")
+        else:
+            prev_f = 0.0
+            for b_idx, (freq, qf) in enumerate(zip(bands, qfs)):
+                if not isinstance(freq, float) or not math.isfinite(freq) or freq <= 0.0:
+                    errors.append(f"{pctx}: formant_bands_hz[{b_idx}]={freq!r} must be native positive finite float")
+                elif freq <= prev_f:
+                    errors.append(f"{pctx}: formant_bands_hz must be strictly increasing (band {b_idx}: {freq} <= {prev_f})")
+                else:
+                    prev_f = freq
+                    if freq < 20.0:
+                        infrasound_count += 1
+                    if freq > 20000.0:
+                        ultrasound_count += 1
+                if not isinstance(qf, float) or not math.isfinite(qf) or qf <= 0.0:
+                    errors.append(f"{pctx}: q_factors[{b_idx}]={qf!r} must be native positive finite float")
+
+        gain = qac.get("kinetic_energy_to_spl_gain")
+        if not isinstance(gain, float) or not math.isfinite(gain) or gain <= 0.0:
+            errors.append(f"{pctx}: kinetic_energy_to_spl_gain={gain!r} must be native positive finite float")
+
+        eta_ref = qac.get("damping_loss_factor_ref")
+        expected_eta = float(mat["matter64"]["damping_loss_factor"])
+        if not isinstance(eta_ref, float) or not math.isfinite(eta_ref) or abs(eta_ref - expected_eta) > 1.0e-6:
+            errors.append(
+                f"{pctx}: damping_loss_factor_ref={eta_ref!r} disagrees with matter64.damping_loss_factor={expected_eta}"
+            )
+
+        wc = qac.get("wind_coupling")
+        if not isinstance(wc, dict) or not isinstance(wc.get("wind_coupled"), bool):
+            errors.append(f"{pctx}: missing or invalid wind_coupling block")
+        else:
+            st = wc.get("strouhal_number")
+            onset = wc.get("flutter_onset_wind_m_s")
+            if not isinstance(st, float) or not math.isfinite(st) or st < 0.0:
+                errors.append(f"{pctx}: wind_coupling.strouhal_number={st!r} must be native non-negative float")
+            if not isinstance(onset, float) or not math.isfinite(onset) or onset < 0.0:
+                errors.append(f"{pctx}: wind_coupling.flutter_onset_wind_m_s={onset!r} must be native non-negative float")
+            if wc["wind_coupled"]:
+                wind_coupled_count += 1
+            if mid in core_foliar_ids:
+                if not wc["wind_coupled"] or not (isinstance(st, float) and st > 0.0) or not (isinstance(onset, float) and onset > 0.0):
+                    errors.append(f"{pctx}: core foliar flutter material must be wind_coupled with positive Strouhal & onset wind")
+                if qac.get("source_driver_uri") != "did:q42:ecopunk:field:cotter-bend-correlated-wind:v1":
+                    errors.append(f"{pctx}: core foliar flutter material must bind CorrelatedWindField driver")
+
+    missing = sorted(set(by_id.keys()) - seen_ids)
+    if missing:
+        errors.append(f"{ctx}: missing 1-to-1 material_id profiles for: {missing}")
+    if infrasound_count == 0 or ultrasound_count == 0:
+        errors.append(
+            f"{ctx}: expected full-spectrum .qac coverage with both infrasound (<20 Hz) and ultrasound (>20 kHz) modes"
+        )
+
+    return {
+        "profiles": len(seen_ids),
+        "wind_coupled": wind_coupled_count,
+        "infrasound_modes": infrasound_count,
+        "ultrasound_modes": ultrasound_count,
+    }
+
+
+def run_negative_self_tests(
+    master_doc: dict[str, Any], vs_doc: dict[str, Any], dq_doc: dict[str, Any]
+) -> tuple[int, int, list[str]]:
     """Verify fail-closed rejection on malformed inputs AND positive DC 0.0 Hz allowance."""
     failures: list[str] = []
     negative_executed = 0
@@ -1049,7 +1280,28 @@ def run_negative_self_tests(master_doc: dict[str, Any], vs_doc: dict[str, Any]) 
     )
     expect_accept("vertical_slice_dc_0hz_point_band", lambda e: validate_vertical_slice(vs_dc_point, by_id, e))
 
-    # 18. Vocabulary firewall catches prohibited phrases including owl:sameAs and owl:Thing
+    # 18. Phase 1c DAG + SVT + .qac negative fail-closed tests
+    dq_static_loop = copy.deepcopy(dq_doc)
+    dq_static_loop["profiles"][0]["qac_acoustic_profile"]["static_audio_loop_prohibited"] = False
+    expect_reject("dag_qac_static_audio_loop_allowed", lambda e: validate_dag_qac_profiles(dq_static_loop, by_id, e))
+
+    dq_non_mono = copy.deepcopy(dq_doc)
+    dq_non_mono["profiles"][0]["svt_dag_target"]["tier_budgets"]["H0"]["resident_tile_slots"] = 512
+    expect_reject("dag_qac_non_monotonic_svt_budget", lambda e: validate_dag_qac_profiles(dq_non_mono, by_id, e))
+
+    dq_missing_id = copy.deepcopy(dq_doc)
+    dq_missing_id["profiles"] = dq_missing_id["profiles"][:-1]
+    expect_reject("dag_qac_missing_material_id", lambda e: validate_dag_qac_profiles(dq_missing_id, by_id, e))
+
+    dq_str_freq = copy.deepcopy(dq_doc)
+    dq_str_freq["profiles"][0]["qac_acoustic_profile"]["fundamental_hz"] = "1.25e1"
+    expect_reject("dag_qac_stringified_qac_frequency", lambda e: validate_dag_qac_profiles(dq_str_freq, by_id, e))
+
+    dq_zero_freq = copy.deepcopy(dq_doc)
+    dq_zero_freq["profiles"][0]["qac_acoustic_profile"]["formant_bands_hz"][0] = 0.0
+    expect_reject("dag_qac_non_positive_modal_freq", lambda e: validate_dag_qac_profiles(dq_zero_freq, by_id, e))
+
+    # 19. Vocabulary firewall catches prohibited phrases including owl:sameAs and owl:Thing
     for bad_sample in (
         "self-" + "sovereign identity",
         "legacy 3D " + "Asset bundle",
@@ -1067,7 +1319,7 @@ def run_negative_self_tests(master_doc: dict[str, Any], vs_doc: dict[str, Any]) 
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fail-closed validator for Ecopunk WP-SOTA-19 Phase 1 & 1b.")
+    parser = argparse.ArgumentParser(description="Fail-closed validator for Ecopunk WP-SOTA-19 Phase 1, 1b & 1c.")
     parser.add_argument(
         "--self-test",
         action="store_true",
@@ -1077,26 +1329,31 @@ def main() -> int:
 
     errors: list[str] = []
 
-    if not MASTER_CATALOG_PATH.is_file():
-        sys.stderr.write(f"FAIL-CLOSED: missing {MASTER_CATALOG_PATH}\n")
-        return 1
-    if not VERTICAL_SLICE_PATH.is_file():
-        sys.stderr.write(f"FAIL-CLOSED: missing {VERTICAL_SLICE_PATH}\n")
-        return 1
+    for req_path in (MASTER_CATALOG_PATH, VERTICAL_SLICE_PATH, DAG_QAC_PROFILES_PATH):
+        if not req_path.is_file():
+            sys.stderr.write(f"FAIL-CLOSED: missing {req_path}\n")
+            return 1
 
     master_text = MASTER_CATALOG_PATH.read_text(encoding="utf-8")
     vs_text = VERTICAL_SLICE_PATH.read_text(encoding="utf-8")
+    dq_text = DAG_QAC_PROFILES_PATH.read_text(encoding="utf-8")
     master_doc = yaml.safe_load(master_text)
     vs_doc = yaml.safe_load(vs_text)
+    dq_doc = yaml.safe_load(dq_text)
+
+    scan_stringified_scientific_floats(master_doc, str(MASTER_CATALOG_PATH.relative_to(REPO_ROOT)), errors)
+    scan_stringified_scientific_floats(vs_doc, str(VERTICAL_SLICE_PATH.relative_to(REPO_ROOT)), errors)
 
     by_id = validate_catalog(master_doc, errors)
     validate_family_json_parity(master_doc, by_id, errors)
     validate_vertical_slice(vs_doc, by_id, errors)
     n3_triples = validate_n3_exports(master_doc, vs_doc, by_id, errors)
+    dq_stats = validate_dag_qac_profiles(dq_doc, by_id, errors)
 
     # Vocabulary firewall across all authored deliverables
     scan_prohibited_vocabulary(master_text, str(MASTER_CATALOG_PATH.relative_to(REPO_ROOT)), errors)
     scan_prohibited_vocabulary(vs_text, str(VERTICAL_SLICE_PATH.relative_to(REPO_ROOT)), errors)
+    scan_prohibited_vocabulary(dq_text, str(DAG_QAC_PROFILES_PATH.relative_to(REPO_ROOT)), errors)
     if MATERIALS_README_PATH.is_file():
         scan_prohibited_vocabulary(
             MATERIALS_README_PATH.read_text(encoding="utf-8"),
@@ -1113,7 +1370,7 @@ def main() -> int:
     neg_count = 0
     pos_count = 0
     if args.self_test:
-        neg_count, pos_count, st_failures = run_negative_self_tests(master_doc, vs_doc)
+        neg_count, pos_count, st_failures = run_negative_self_tests(master_doc, vs_doc, dq_doc)
         errors.extend(st_failures)
 
     if errors:
@@ -1130,13 +1387,19 @@ def main() -> int:
         t = m["commons_maturity"]["maturity_tier"]
         tier_counts[t] = tier_counts.get(t, 0) + 1
 
-    print("PASS: WP-SOTA-19 Phase 1 & 1b Ecopunk Hero Material Library, Vertical Slice & v1.9 N3 Exports validated 100%.")
+    print("PASS: WP-SOTA-19 Phase 1, 1b & 1c Ecopunk Hero Material Library, Vertical Slice, v1.9 N3 & DAG/SVT/.qac validated 100%.")
     print(f"  Materials validated : {len(by_id)} (minimum required: {MIN_HERO_MATERIALS})")
     print(f"  Families ({len(fam_counts)})        : " + ", ".join(f"{k}={v}" for k, v in sorted(fam_counts.items())))
     print(f"  Maturity tiers      : " + ", ".join(f"{k}={v}" for k, v in sorted(tier_counts.items())))
     print(f"  Spectral tolerance  : |rho + tau + alpha - 1.0| < {SPECTRAL_CONSERVATION_TOL:.1e} (8 bands)")
     print(f"  Kirchhoff tolerance : |eps_lwir - alpha_7| <= {KIRCHHOFF_PARITY_TOL:.1e}")
     print(f"  Vertical slice      : {VERTICAL_SLICE_PATH.relative_to(REPO_ROOT)} (5 EI~r^4 cohorts + Black vs White benchmark + §6.5 OntologicalIndex)")
+    if dq_stats:
+        print(
+            f"  DAG/SVT/.qac catalog: {dq_stats['profiles']}/32 profiles (H0<H1<H3<H5 monotonic, "
+            f"wind_coupled={dq_stats['wind_coupled']}, infrasound_modes={dq_stats['infrasound_modes']}, "
+            f"ultrasound_modes={dq_stats['ultrasound_modes']}, static_loops=0)"
+        )
     if n3_triples:
         n3_summary = ", ".join(f"{k}={v} triples" for k, v in sorted(n3_triples.items()))
         print(f"  v1.9 N3 exports     : {n3_summary} (total={sum(n3_triples.values())} triples, byte-identical)")
