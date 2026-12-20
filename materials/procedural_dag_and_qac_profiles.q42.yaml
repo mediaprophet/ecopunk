@@ -34,6 +34,21 @@ licensing_odrl:
   odrl:Policy: https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0
   odrl_policy_iri: https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#procedural-dag-svt-qac-profiles
   prov:wasAttributedTo: did:q42:person:timothy-holborn
+commons_maturity:
+  maturity_tier: M1
+  attested_solely_by_probabilistic_agent: false
+  uses_legacy_hex_color_fallback: false
+  empirical_citations: []
+  honest_status_note: "Catalog floor is M1: linked hero_materials_m64_spectral carries 16 M2 + 16 M1 profiles, while .qac aero-acoustic modal parameters await empirical acoustic chamber measurement for M2 promotion."
+  child_material_maturity_breakdown:
+    m1_count: 16
+    m2_count: 16
+upgrade_provenance:
+  work_packet: WP-SOTA-23
+  phase: Phase-2a
+  upgraded_at_utc: "2026-12-20T11:34:00Z"
+  pre_upgrade_sha256: ef54a9e43e1a405422b617f7ed2c720b31baea0ff43edf7b0e06d7f6973f4b40
+  prov:wasDerivedFrom: "did:q42:ecopunk:catalog:procedural-dag-svt-qac-profiles:v1@sha256:ef54a9e43e1a405422b617f7ed2c720b31baea0ff43edf7b0e06d7f6973f4b40"
 master_catalog_ref: materials/hero_materials_m64_spectral.q42.yaml
 material_count: 32
 svt_pyramid_architecture:

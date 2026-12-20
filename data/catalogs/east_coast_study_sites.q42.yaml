@@ -6,6 +6,11 @@
   geo: "http://www.opengis.net/ont/geosparql#"
   po: "http://purl.obolibrary.org/obo/PO_"
   uberon: "http://purl.obolibrary.org/obo/UBERON_"
+  qprod: "https://ns.civics.au/qualiadb/production#"
+  odrl: "http://www.w3.org/ns/odrl/2/"
+  prov: "http://www.w3.org/ns/prov#"
+  pc: "https://ns.webcivics.net/permissive-commons/"
+  civics: "https://ns.webcivics.net/civics#"
 "@id": "urn:qualia:ecopunk:study-sites:east-coast-corridor:v2"
 "@type": "eco:RegionalCorridorStudySites"
 schema: "yaml-ld-q42/v2"
@@ -15,6 +20,33 @@ license: "CC-BY-NC-ND-4.0"
 copyright: "Copyright (c) 2026 Timothy Charles Holborn"
 region: "Australian East Coast & Snowy Mountains Corridor"
 extracted_from: "crates/ecopunk-terrain/src/world_continuum.rs"
+
+licensing_odrl:
+  licence_class: "PC-PAYDOWN-1.0"
+  spdx_base_notice: "CC-BY-NC-ND-4.0"
+  copyright: "Copyright (c) 2026 Timothy Charles Holborn"
+  perpetual_fees_prohibited: true
+  free_for_natural_persons: true
+  non_commercial_civics_free: true
+  offline_zero_cost_for_natural_persons: true
+  finite_recoupment_unit: "civics:SemanticUnit"
+  "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0"
+  odrl_policy_iri: "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#east-coast-study-sites"
+  "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+
+commons_maturity:
+  maturity_tier: "M1"
+  attested_solely_by_probabilistic_agent: false
+  uses_legacy_hex_color_fallback: false
+  empirical_citations: []
+  honest_status_note: "Structurally and geodetically parameterized across 8 GDA2020/AHD corridor study sites, SLGA soil horizons, and creek splines; constitutive .m64/.emf terrain binaries remain queued for WP-SOTA-23 upgrade."
+
+upgrade_provenance:
+  work_packet: "WP-SOTA-23"
+  phase: "Phase-2a"
+  upgraded_at_utc: "2026-12-20T11:34:00Z"
+  pre_upgrade_sha256: "2e9996dd4ce8cc759aa54e7f7cf6c32245be12da2aac11111f850c54e863bb8d"
+  "prov:wasDerivedFrom": "urn:qualia:ecopunk:study-sites:east-coast-corridor:v2@sha256:2e9996dd4ce8cc759aa54e7f7cf6c32245be12da2aac11111f850c54e863bb8d"
 
 geodetic_frame:
   crs: "EPSG:7844 (GDA2020) / AHD"

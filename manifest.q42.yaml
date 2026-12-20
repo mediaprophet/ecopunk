@@ -4,6 +4,11 @@
   q42: "https://qualia.io/ontology/q42#"
   eco: "https://qualia.io/ontology/ecopunk#"
   spc: "https://ns.webcivics.net/social-permissive-commons/"
+  qprod: "https://ns.civics.au/qualiadb/production#"
+  odrl: "http://www.w3.org/ns/odrl/2/"
+  prov: "http://www.w3.org/ns/prov#"
+  pc: "https://ns.webcivics.net/permissive-commons/"
+  civics: "https://ns.webcivics.net/civics#"
 "@id": "urn:qualia:ecopunk:repository:manifest:v2"
 "@type": "eco:BiosphereAssetRepository"
 schema: "yaml-ld-q42/v2"
@@ -14,6 +19,33 @@ license: "CC-BY-NC-ND-4.0"
 copyright: "Copyright (c) 2026 Timothy Charles Holborn"
 author_did: "did:q42:person:timothy-holborn"
 region: "Australian East Coast & Snowy Mountains Corridor"
+
+licensing_odrl:
+  licence_class: "PC-PAYDOWN-1.0"
+  spdx_base_notice: "CC-BY-NC-ND-4.0"
+  copyright: "Copyright (c) 2026 Timothy Charles Holborn"
+  perpetual_fees_prohibited: true
+  free_for_natural_persons: true
+  non_commercial_civics_free: true
+  offline_zero_cost_for_natural_persons: true
+  finite_recoupment_unit: "civics:SemanticUnit"
+  "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0"
+  odrl_policy_iri: "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#ecopunk-repository-manifest"
+  "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+
+commons_maturity:
+  maturity_tier: "M1"
+  attested_solely_by_probabilistic_agent: false
+  uses_legacy_hex_color_fallback: false
+  empirical_citations: []
+  honest_status_note: "Repository-level floor is M1: hero_materials_m64_spectral contains 16 M2 + 16 M1 materials, while legacy flora/fauna/terrain .10d and .hmc binaries remain queued for WP-SOTA-23 binary MAT5/MM64/MSHL-v2 upgrade."
+
+upgrade_provenance:
+  work_packet: "WP-SOTA-23"
+  phase: "Phase-2a"
+  upgraded_at_utc: "2026-12-20T11:34:00Z"
+  pre_upgrade_sha256: "ec4aa3adaf2da05f1425a7e77b0e5f7ba63e62732b2c07a013e239d111f067fd"
+  "prov:wasDerivedFrom": "urn:qualia:ecopunk:repository:manifest:v2@sha256:ec4aa3adaf2da05f1425a7e77b0e5f7ba63e62732b2c07a013e239d111f067fd"
 
 ecosystem_engine_owners:
   note: "Ecopunk is a pure content, taxa, DEM, ontology, VibeScript, and model-dossier repository. All authoring, terrain/corridor, substrate-packing, and runtime rendering engines reside in external ecosystem repositories."
