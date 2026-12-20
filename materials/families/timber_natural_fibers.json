@@ -1,0 +1,1283 @@
+{
+  "@context": {
+    "qdb": "https://ns.civics.au/qualiadb/core#",
+    "qprod": "https://ns.civics.au/qualiadb/production#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "pc": "https://ns.webcivics.net/permissive-commons/",
+    "civics": "https://ns.webcivics.net/civics#"
+  },
+  "@id": "did:q42:ecopunk:materials:family:timber_natural_fibers:v1",
+  "@type": "qprod:HeroMaterialFamilyCatalog",
+  "schema": "qualia.ecopunk.hero-materials-family/v1",
+  "family": "timber_natural_fibers",
+  "material_count": 4,
+  "waveband_profile": {
+    "name": "BROADBAND_SOLAR_THERMAL",
+    "profile_id": 0,
+    "bands_um": [
+      {
+        "band": 0,
+        "name": "UV",
+        "min_um": 0.28,
+        "max_um": 0.38,
+        "am15_w_m2": 50.0
+      },
+      {
+        "band": 1,
+        "name": "Vis-B",
+        "min_um": 0.38,
+        "max_um": 0.49,
+        "am15_w_m2": 140.0
+      },
+      {
+        "band": 2,
+        "name": "Vis-G",
+        "min_um": 0.49,
+        "max_um": 0.58,
+        "am15_w_m2": 130.0
+      },
+      {
+        "band": 3,
+        "name": "Vis-R",
+        "min_um": 0.58,
+        "max_um": 0.78,
+        "am15_w_m2": 200.0
+      },
+      {
+        "band": 4,
+        "name": "NIR",
+        "min_um": 0.78,
+        "max_um": 1.4,
+        "am15_w_m2": 320.0
+      },
+      {
+        "band": 5,
+        "name": "SWIR",
+        "min_um": 1.4,
+        "max_um": 2.5,
+        "am15_w_m2": 160.0
+      },
+      {
+        "band": 6,
+        "name": "MWIR",
+        "min_um": 3.0,
+        "max_um": 5.0,
+        "am15_w_m2": 0.0
+      },
+      {
+        "band": 7,
+        "name": "LWIR",
+        "min_um": 8.0,
+        "max_um": 14.0,
+        "am15_w_m2": 0.0
+      }
+    ]
+  },
+  "licensing_odrl": {
+    "licence_class": "PC-PAYDOWN-1.0",
+    "spdx_base_notice": "CC-BY-NC-ND-4.0",
+    "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+    "perpetual_fees_prohibited": true,
+    "free_for_natural_persons": true,
+    "non_commercial_civics_free": true,
+    "offline_zero_cost_for_natural_persons": true,
+    "finite_recoupment_unit": "civics:SemanticUnit",
+    "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0",
+    "odrl_policy_iri": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#family-timber_natural_fibers",
+    "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+  },
+  "materials": [
+    {
+      "@id": "did:q42:ecopunk:material:seasoned_ironbark_timber:v1",
+      "@type": "qdb:WaveMatterInteractionProfile",
+      "material_id": "seasoned_ironbark_timber",
+      "numeric_matter_id": 1021,
+      "display_name": "Seasoned Australian Ironbark Structural Timber (12% MC, AS 1720.1 SD1)",
+      "family": "timber_natural_fibers",
+      "entity_domain": "EngineeredTwin",
+      "multi_scale_layers": [
+        "L0Continuum",
+        "L1RigidArticulatedPgaXpbd",
+        "L4CellularBiological"
+      ],
+      "summary": "Dense air-seasoned structural Australian Ironbark hardwood (Eucalyptus paniculata / E. sideroxylon) with anisotropic wood-grain highlights and high bending modulus.",
+      "matter64": {
+        "mass_density": 1100.0,
+        "youngs_modulus": 21500000000.0,
+        "shear_modulus": 1450000000.0,
+        "poisson_ratio": 0.37,
+        "moisture_turgor_ratio": 0.12,
+        "thermal_capacity": 1580.0,
+        "thermal_conductivity": 0.22,
+        "yield_strength": 110000000.0,
+        "biochemical_marker_id": 60,
+        "dielectric_permittivity": 3.4,
+        "acoustic_velocity_shear": 1148.0,
+        "acoustic_velocity_bulk": 4420.0,
+        "damping_loss_factor": 0.018,
+        "porosity": 0.26,
+        "temperature_k": 293.15,
+        "thermal_emissivity_lwir": 0.91
+      },
+      "spectral_optical_bands": {
+        "waveband_profile": "BROADBAND_SOLAR_THERMAL",
+        "waveband_profile_id": 0,
+        "rho_band": [
+          0.05,
+          0.09,
+          0.13,
+          0.24,
+          0.45,
+          0.3,
+          0.1,
+          0.09
+        ],
+        "tau_band": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha_band": [
+          0.95,
+          0.91,
+          0.87,
+          0.76,
+          0.55,
+          0.7,
+          0.9,
+          0.91
+        ],
+        "visible_linear_rgb_emergent": [
+          0.24,
+          0.13,
+          0.09
+        ],
+        "solar_band_absorptance": 0.728,
+        "solar_band_reflectance": 0.272,
+        "thermal_lwir_emissivity": 0.91,
+        "refractive_index_real": 1.53,
+        "extinction_coeff": 0.06
+      },
+      "initial_emf_wave_state": {
+        "waveband_profile_id": 0,
+        "spectral_radiance": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.491011,
+          7.857935
+        ],
+        "polarization_stokes": [
+          151.203698,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase_coherence": 0.0,
+        "scattering_albedo": 0.272,
+        "extinction_coeff": 0.06,
+        "refractive_index_real": 1.53,
+        "absorbed_power_w_m2": 0.0,
+        "solar_band_absorptance": 0.728,
+        "thermal_lwir_emissivity": 0.91
+      },
+      "mat5_optical_layers": {
+        "base_roughness": 0.62,
+        "base_metallic": 0.0,
+        "clearcoat_weight": 0.0,
+        "clearcoat_roughness": 0.0,
+        "clearcoat_ior": 1.5,
+        "subsurface_weight": 0.0,
+        "subsurface_radius_rgb": [
+          1.0,
+          0.2,
+          0.1
+        ],
+        "subsurface_anisotropy": 0.0,
+        "sheen_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sheen_roughness": 0.5,
+        "anisotropy_strength": 0.35,
+        "anisotropy_rotation": 0.0,
+        "transmission_weight": 0.0,
+        "ior": 1.53,
+        "attenuation_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attenuation_distance": 0.0,
+        "thin_walled": false,
+        "thin_film_nm": 0.0,
+        "height_scale": 0.03,
+        "detail_scale_m": 0.04,
+        "detail_normal_strength": 0.8,
+        "detail_roughness_strength": 0.22,
+        "normal_alpha_height": true,
+        "occlusion_red_height": false
+      },
+      "procedural_dag_recipe": {
+        "schema": "qualia.material_dag/v1",
+        "seed": 1021,
+        "normal_convention": "opengl_y_up",
+        "udim_cols": 1,
+        "udim_rows": 1,
+        "target_svt_tiers": {
+          "H0": {
+            "resolution": 512,
+            "tile_size": 128,
+            "profile": "H0:RGBA8"
+          },
+          "H2": {
+            "resolution": 2048,
+            "tile_size": 128,
+            "profile": "H2:BC7"
+          },
+          "H3": {
+            "resolution": 4096,
+            "tile_size": 128,
+            "profile": "H3:BC7"
+          },
+          "H5": {
+            "resolution": 16384,
+            "tile_size": 128,
+            "profile": "H5:UASTC"
+          }
+        },
+        "params": {
+          "primary_op": "fbm",
+          "base_frequency": 5.0,
+          "octaves": 5,
+          "warp_strength": 0.35
+        },
+        "nodes": [
+          {
+            "id": "macro_field",
+            "op": "fbm",
+            "params": {
+              "frequency": 5.0,
+              "octaves": 5,
+              "persistence": 0.55,
+              "lacunarity": 2.05
+            },
+            "inputs": []
+          },
+          {
+            "id": "micro_detail",
+            "op": "noise_voronoi",
+            "params": {
+              "frequency": 17.5,
+              "octaves": 4
+            },
+            "inputs": []
+          },
+          {
+            "id": "directional_grain",
+            "op": "directional_blur",
+            "params": {
+              "angle_deg": 0.0,
+              "intensity": 0.35
+            },
+            "inputs": [
+              "macro_field"
+            ]
+          },
+          {
+            "id": "height_blend",
+            "op": "blend",
+            "params": {
+              "mode": "linear",
+              "weight": 0.35
+            },
+            "inputs": [
+              "directional_grain",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "albedo_modulation",
+            "op": "gradient_map",
+            "params": {
+              "spectral_anchor": "emf_visible_linear_rgb",
+              "contrast": 0.22
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "roughness_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.5,
+              "out_max": 0.74
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "normal_field",
+            "op": "normal",
+            "params": {
+              "strength": 0.95,
+              "convention": "opengl_y_up"
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "ao_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.45,
+              "out_max": 1.0
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          }
+        ],
+        "channel_bindings": {
+          "base_color": "albedo_modulation",
+          "normal": "normal_field",
+          "roughness": "roughness_field",
+          "occlusion": "ao_field",
+          "height": "height_blend"
+        }
+      },
+      "commons_maturity": {
+        "maturity_tier": "M2",
+        "maturity_class": "M2PhysicsAndPhenomenonCoupled",
+        "attested_solely_by_probabilistic_agent": false,
+        "uses_legacy_hex_color_fallback": false,
+        "specialist_field_review_pending": true,
+        "empirical_citations": [
+          "Standards Australia AS 1720.1 Timber Structures (Strength Group SD1 Ironbark density & modulus)",
+          "Bootle, K. R. (2005) Wood in Australia: Types, Properties and Uses (Grey & Red Ironbark)"
+        ],
+        "attestation_notes": "Backed by AS 1720.1 and Bootle empirical hardwood engineering tables; pending specialist acoustic/spectral sign-off for M3."
+      },
+      "licensing_odrl": {
+        "licence_class": "PC-PAYDOWN-1.0",
+        "spdx_base_notice": "CC-BY-NC-ND-4.0",
+        "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+        "perpetual_fees_prohibited": true,
+        "free_for_natural_persons": true,
+        "non_commercial_civics_free": true,
+        "offline_zero_cost_for_natural_persons": true,
+        "finite_recoupment_unit": "civics:SemanticUnit",
+        "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0",
+        "odrl_policy_iri": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#seasoned_ironbark_timber",
+        "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+      },
+      "biochemical_profile": "Dense hardwood heartwood lignin-kino extractives (marker_id=60)"
+    },
+    {
+      "@id": "did:q42:ecopunk:material:weathered_driftwood_grey:v1",
+      "@type": "qdb:WaveMatterInteractionProfile",
+      "material_id": "weathered_driftwood_grey",
+      "numeric_matter_id": 1022,
+      "display_name": "UV-Bleached Weathered Riparian Driftwood",
+      "family": "timber_natural_fibers",
+      "entity_domain": "CharacterizedForm",
+      "multi_scale_layers": [
+        "L0Continuum",
+        "L1RigidArticulatedPgaXpbd",
+        "L5EcologicalGeomorphic"
+      ],
+      "summary": "Sun-bleached, river-abraded delignified eucalypt driftwood with silvery-grey exposed cellulose grain and longitudinal checking cracks.",
+      "matter64": {
+        "mass_density": 540.0,
+        "youngs_modulus": 9200000000.0,
+        "shear_modulus": 720000000.0,
+        "poisson_ratio": 0.36,
+        "moisture_turgor_ratio": 0.16,
+        "thermal_capacity": 1520.0,
+        "thermal_conductivity": 0.13,
+        "yield_strength": 38000000.0,
+        "biochemical_marker_id": 61,
+        "dielectric_permittivity": 2.8,
+        "acoustic_velocity_shear": 1155.0,
+        "acoustic_velocity_bulk": 4130.0,
+        "damping_loss_factor": 0.045,
+        "porosity": 0.54,
+        "temperature_k": 293.15,
+        "thermal_emissivity_lwir": 0.93
+      },
+      "spectral_optical_bands": {
+        "waveband_profile": "BROADBAND_SOLAR_THERMAL",
+        "waveband_profile_id": 0,
+        "rho_band": [
+          0.11,
+          0.27,
+          0.29,
+          0.31,
+          0.46,
+          0.33,
+          0.08,
+          0.07
+        ],
+        "tau_band": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha_band": [
+          0.89,
+          0.73,
+          0.71,
+          0.69,
+          0.54,
+          0.67,
+          0.92,
+          0.93
+        ],
+        "visible_linear_rgb_emergent": [
+          0.31,
+          0.29,
+          0.27
+        ],
+        "solar_band_absorptance": 0.657,
+        "solar_band_reflectance": 0.343,
+        "thermal_lwir_emissivity": 0.93,
+        "refractive_index_real": 1.51,
+        "extinction_coeff": 0.04
+      },
+      "initial_emf_wave_state": {
+        "waveband_profile_id": 0,
+        "spectral_radiance": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.501922,
+          8.030636
+        ],
+        "polarization_stokes": [
+          154.527591,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase_coherence": 0.0,
+        "scattering_albedo": 0.343,
+        "extinction_coeff": 0.04,
+        "refractive_index_real": 1.51,
+        "absorbed_power_w_m2": 0.0,
+        "solar_band_absorptance": 0.657,
+        "thermal_lwir_emissivity": 0.93
+      },
+      "mat5_optical_layers": {
+        "base_roughness": 0.86,
+        "base_metallic": 0.0,
+        "clearcoat_weight": 0.0,
+        "clearcoat_roughness": 0.0,
+        "clearcoat_ior": 1.5,
+        "subsurface_weight": 0.0,
+        "subsurface_radius_rgb": [
+          1.0,
+          0.2,
+          0.1
+        ],
+        "subsurface_anisotropy": 0.0,
+        "sheen_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sheen_roughness": 0.5,
+        "anisotropy_strength": 0.4,
+        "anisotropy_rotation": 0.0,
+        "transmission_weight": 0.0,
+        "ior": 1.51,
+        "attenuation_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attenuation_distance": 0.0,
+        "thin_walled": false,
+        "thin_film_nm": 0.0,
+        "height_scale": 0.055,
+        "detail_scale_m": 0.045,
+        "detail_normal_strength": 1.25,
+        "detail_roughness_strength": 0.26,
+        "normal_alpha_height": true,
+        "occlusion_red_height": false
+      },
+      "procedural_dag_recipe": {
+        "schema": "qualia.material_dag/v1",
+        "seed": 1022,
+        "normal_convention": "opengl_y_up",
+        "udim_cols": 1,
+        "udim_rows": 1,
+        "target_svt_tiers": {
+          "H0": {
+            "resolution": 512,
+            "tile_size": 128,
+            "profile": "H0:RGBA8"
+          },
+          "H2": {
+            "resolution": 2048,
+            "tile_size": 128,
+            "profile": "H2:BC7"
+          },
+          "H3": {
+            "resolution": 4096,
+            "tile_size": 128,
+            "profile": "H3:BC7"
+          },
+          "H5": {
+            "resolution": 16384,
+            "tile_size": 128,
+            "profile": "H5:UASTC"
+          }
+        },
+        "params": {
+          "primary_op": "fbm",
+          "base_frequency": 6.2,
+          "octaves": 5,
+          "warp_strength": 0.42
+        },
+        "nodes": [
+          {
+            "id": "macro_field",
+            "op": "fbm",
+            "params": {
+              "frequency": 6.2,
+              "octaves": 5,
+              "persistence": 0.55,
+              "lacunarity": 2.05
+            },
+            "inputs": []
+          },
+          {
+            "id": "micro_detail",
+            "op": "noise_voronoi",
+            "params": {
+              "frequency": 21.7,
+              "octaves": 4
+            },
+            "inputs": []
+          },
+          {
+            "id": "directional_grain",
+            "op": "directional_blur",
+            "params": {
+              "angle_deg": 0.0,
+              "intensity": 0.42
+            },
+            "inputs": [
+              "macro_field"
+            ]
+          },
+          {
+            "id": "height_blend",
+            "op": "blend",
+            "params": {
+              "mode": "linear",
+              "weight": 0.35
+            },
+            "inputs": [
+              "directional_grain",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "albedo_modulation",
+            "op": "gradient_map",
+            "params": {
+              "spectral_anchor": "emf_visible_linear_rgb",
+              "contrast": 0.22
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "roughness_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.76,
+              "out_max": 0.96
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "normal_field",
+            "op": "normal",
+            "params": {
+              "strength": 1.5,
+              "convention": "opengl_y_up"
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "ao_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.45,
+              "out_max": 1.0
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          }
+        ],
+        "channel_bindings": {
+          "base_color": "albedo_modulation",
+          "normal": "normal_field",
+          "roughness": "roughness_field",
+          "occlusion": "ao_field",
+          "height": "height_blend"
+        }
+      },
+      "commons_maturity": {
+        "maturity_tier": "M1",
+        "maturity_class": "M1StructurallyAndCohortParameterized",
+        "attested_solely_by_probabilistic_agent": true,
+        "uses_legacy_hex_color_fallback": false,
+        "specialist_field_review_pending": true,
+        "empirical_citations": [
+          "USDA Forest Products Laboratory Wood Handbook (weathered delignified surface cellulose reflectance)"
+        ],
+        "attestation_notes": "Composite weathered-timber parameterization from Wood Handbook priors; pending field review."
+      },
+      "licensing_odrl": {
+        "licence_class": "PC-PAYDOWN-1.0",
+        "spdx_base_notice": "CC-BY-NC-ND-4.0",
+        "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+        "perpetual_fees_prohibited": true,
+        "free_for_natural_persons": true,
+        "non_commercial_civics_free": true,
+        "offline_zero_cost_for_natural_persons": true,
+        "finite_recoupment_unit": "civics:SemanticUnit",
+        "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0",
+        "odrl_policy_iri": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#weathered_driftwood_grey",
+        "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+      },
+      "biochemical_profile": "Photodegraded surface cellulose fibers (marker_id=61)"
+    },
+    {
+      "@id": "did:q42:ecopunk:material:unbleached_hemp_canvas:v1",
+      "@type": "qdb:WaveMatterInteractionProfile",
+      "material_id": "unbleached_hemp_canvas",
+      "numeric_matter_id": 1023,
+      "display_name": "Unbleached Woven Bast-Fiber Hemp Canvas",
+      "family": "timber_natural_fibers",
+      "entity_domain": "EngineeredTwin",
+      "multi_scale_layers": [
+        "L0Continuum",
+        "L2SoftBodyFluid",
+        "L4CellularBiological"
+      ],
+      "summary": "Breathable plain-weave unbleached hemp canvas textile for architectural shade canopies and shelters, with Charlie sheen and subtle inter-yarn transmission.",
+      "matter64": {
+        "mass_density": 520.0,
+        "youngs_modulus": 2400000000.0,
+        "shear_modulus": 320000000.0,
+        "poisson_ratio": 0.32,
+        "moisture_turgor_ratio": 0.09,
+        "thermal_capacity": 1420.0,
+        "thermal_conductivity": 0.085,
+        "yield_strength": 42000000.0,
+        "biochemical_marker_id": 62,
+        "dielectric_permittivity": 2.4,
+        "acoustic_velocity_shear": 785.0,
+        "acoustic_velocity_bulk": 2150.0,
+        "damping_loss_factor": 0.16,
+        "porosity": 0.64,
+        "temperature_k": 293.15,
+        "thermal_emissivity_lwir": 0.92
+      },
+      "spectral_optical_bands": {
+        "waveband_profile": "BROADBAND_SOLAR_THERMAL",
+        "waveband_profile_id": 0,
+        "rho_band": [
+          0.12,
+          0.34,
+          0.44,
+          0.54,
+          0.62,
+          0.46,
+          0.09,
+          0.08
+        ],
+        "tau_band": [
+          0.01,
+          0.04,
+          0.06,
+          0.08,
+          0.12,
+          0.08,
+          0.0,
+          0.0
+        ],
+        "alpha_band": [
+          0.87,
+          0.62,
+          0.5,
+          0.38,
+          0.26,
+          0.46,
+          0.91,
+          0.92
+        ],
+        "visible_linear_rgb_emergent": [
+          0.54,
+          0.44,
+          0.34
+        ],
+        "solar_band_absorptance": 0.4281,
+        "solar_band_reflectance": 0.4908,
+        "thermal_lwir_emissivity": 0.92,
+        "refractive_index_real": 1.52,
+        "extinction_coeff": 0.03
+      },
+      "initial_emf_wave_state": {
+        "waveband_profile_id": 0,
+        "spectral_radiance": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.496466,
+          7.944285
+        ],
+        "polarization_stokes": [
+          152.865632,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase_coherence": 0.0,
+        "scattering_albedo": 0.4908,
+        "extinction_coeff": 0.03,
+        "refractive_index_real": 1.52,
+        "absorbed_power_w_m2": 0.0,
+        "solar_band_absorptance": 0.4281,
+        "thermal_lwir_emissivity": 0.92
+      },
+      "mat5_optical_layers": {
+        "base_roughness": 0.84,
+        "base_metallic": 0.0,
+        "clearcoat_weight": 0.0,
+        "clearcoat_roughness": 0.0,
+        "clearcoat_ior": 1.5,
+        "subsurface_weight": 0.0,
+        "subsurface_radius_rgb": [
+          1.0,
+          0.2,
+          0.1
+        ],
+        "subsurface_anisotropy": 0.0,
+        "sheen_color": [
+          0.52,
+          0.47,
+          0.38
+        ],
+        "sheen_roughness": 0.52,
+        "anisotropy_strength": 0.25,
+        "anisotropy_rotation": 0.0,
+        "transmission_weight": 0.0,
+        "ior": 1.52,
+        "attenuation_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attenuation_distance": 0.0,
+        "thin_walled": true,
+        "thin_film_nm": 0.0,
+        "height_scale": 0.025,
+        "detail_scale_m": 0.008,
+        "detail_normal_strength": 0.95,
+        "detail_roughness_strength": 0.18,
+        "normal_alpha_height": true,
+        "occlusion_red_height": false
+      },
+      "procedural_dag_recipe": {
+        "schema": "qualia.material_dag/v1",
+        "seed": 1023,
+        "normal_convention": "opengl_y_up",
+        "udim_cols": 1,
+        "udim_rows": 1,
+        "target_svt_tiers": {
+          "H0": {
+            "resolution": 512,
+            "tile_size": 128,
+            "profile": "H0:RGBA8"
+          },
+          "H2": {
+            "resolution": 2048,
+            "tile_size": 128,
+            "profile": "H2:BC7"
+          },
+          "H3": {
+            "resolution": 4096,
+            "tile_size": 128,
+            "profile": "H3:BC7"
+          },
+          "H5": {
+            "resolution": 16384,
+            "tile_size": 128,
+            "profile": "H5:UASTC"
+          }
+        },
+        "params": {
+          "primary_op": "checker",
+          "base_frequency": 24.0,
+          "octaves": 3,
+          "warp_strength": 0.1
+        },
+        "nodes": [
+          {
+            "id": "macro_field",
+            "op": "checker",
+            "params": {
+              "frequency": 24.0,
+              "octaves": 3,
+              "persistence": 0.55,
+              "lacunarity": 2.05
+            },
+            "inputs": []
+          },
+          {
+            "id": "micro_detail",
+            "op": "fbm",
+            "params": {
+              "frequency": 84.0,
+              "octaves": 2
+            },
+            "inputs": []
+          },
+          {
+            "id": "warped_structure",
+            "op": "directional_warp",
+            "params": {
+              "angle_deg": 18.0,
+              "intensity": 0.1
+            },
+            "inputs": [
+              "macro_field",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "height_blend",
+            "op": "blend",
+            "params": {
+              "mode": "linear",
+              "weight": 0.35
+            },
+            "inputs": [
+              "warped_structure",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "albedo_modulation",
+            "op": "gradient_map",
+            "params": {
+              "spectral_anchor": "emf_visible_linear_rgb",
+              "contrast": 0.22
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "roughness_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.74,
+              "out_max": 0.92
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "normal_field",
+            "op": "normal",
+            "params": {
+              "strength": 1.0,
+              "convention": "opengl_y_up"
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "ao_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.45,
+              "out_max": 1.0
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          }
+        ],
+        "channel_bindings": {
+          "base_color": "albedo_modulation",
+          "normal": "normal_field",
+          "roughness": "roughness_field",
+          "occlusion": "ao_field",
+          "height": "height_blend"
+        }
+      },
+      "commons_maturity": {
+        "maturity_tier": "M1",
+        "maturity_class": "M1StructurallyAndCohortParameterized",
+        "attested_solely_by_probabilistic_agent": true,
+        "uses_legacy_hex_color_fallback": false,
+        "specialist_field_review_pending": true,
+        "empirical_citations": [
+          "Morton, W. E. & Hearle, J. W. S. (2008) Physical Properties of Textile Fibres, 4th ed. (Bast hemp canvas)"
+        ],
+        "attestation_notes": "Composite woven textile parameterization from textile physics priors; pending laboratory spectrophotometer confirmation."
+      },
+      "licensing_odrl": {
+        "licence_class": "PC-PAYDOWN-1.0",
+        "spdx_base_notice": "CC-BY-NC-ND-4.0",
+        "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+        "perpetual_fees_prohibited": true,
+        "free_for_natural_persons": true,
+        "non_commercial_civics_free": true,
+        "offline_zero_cost_for_natural_persons": true,
+        "finite_recoupment_unit": "civics:SemanticUnit",
+        "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0",
+        "odrl_policy_iri": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#unbleached_hemp_canvas",
+        "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+      },
+      "biochemical_profile": "Unbleached bast-fiber cellulose & hemicellulose yarn (marker_id=62)"
+    },
+    {
+      "@id": "did:q42:ecopunk:material:raw_merino_wool_felt:v1",
+      "@type": "qdb:WaveMatterInteractionProfile",
+      "material_id": "raw_merino_wool_felt",
+      "numeric_matter_id": 1024,
+      "display_name": "Australian Raw Merino Wool Acoustic & Thermal Felt",
+      "family": "timber_natural_fibers",
+      "entity_domain": "EngineeredTwin",
+      "multi_scale_layers": [
+        "L0Continuum",
+        "L2SoftBodyFluid",
+        "L4CellularBiological"
+      ],
+      "summary": "High-porosity felted Australian merino wool with ultra-low thermal conductivity, strong acoustic damping, and luminous Charlie grazing-angle sheen.",
+      "matter64": {
+        "mass_density": 280.0,
+        "youngs_modulus": 350000000.0,
+        "shear_modulus": 80000000.0,
+        "poisson_ratio": 0.28,
+        "moisture_turgor_ratio": 0.14,
+        "thermal_capacity": 1720.0,
+        "thermal_conductivity": 0.042,
+        "yield_strength": 8500000.0,
+        "biochemical_marker_id": 63,
+        "dielectric_permittivity": 1.8,
+        "acoustic_velocity_shear": 535.0,
+        "acoustic_velocity_bulk": 1120.0,
+        "damping_loss_factor": 0.34,
+        "porosity": 0.79,
+        "temperature_k": 293.15,
+        "thermal_emissivity_lwir": 0.94
+      },
+      "spectral_optical_bands": {
+        "waveband_profile": "BROADBAND_SOLAR_THERMAL",
+        "waveband_profile_id": 0,
+        "rho_band": [
+          0.14,
+          0.48,
+          0.56,
+          0.63,
+          0.68,
+          0.5,
+          0.07,
+          0.06
+        ],
+        "tau_band": [
+          0.0,
+          0.01,
+          0.02,
+          0.02,
+          0.04,
+          0.02,
+          0.0,
+          0.0
+        ],
+        "alpha_band": [
+          0.86,
+          0.51,
+          0.42,
+          0.35,
+          0.28,
+          0.48,
+          0.93,
+          0.94
+        ],
+        "visible_linear_rgb_emergent": [
+          0.63,
+          0.56,
+          0.48
+        ],
+        "solar_band_absorptance": 0.4054,
+        "solar_band_reflectance": 0.5706,
+        "thermal_lwir_emissivity": 0.94,
+        "refractive_index_real": 1.54,
+        "extinction_coeff": 0.02
+      },
+      "initial_emf_wave_state": {
+        "waveband_profile_id": 0,
+        "spectral_radiance": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.507378,
+          8.116987
+        ],
+        "polarization_stokes": [
+          156.18955,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase_coherence": 0.0,
+        "scattering_albedo": 0.5706,
+        "extinction_coeff": 0.02,
+        "refractive_index_real": 1.54,
+        "absorbed_power_w_m2": 0.0,
+        "solar_band_absorptance": 0.4054,
+        "thermal_lwir_emissivity": 0.94
+      },
+      "mat5_optical_layers": {
+        "base_roughness": 0.92,
+        "base_metallic": 0.0,
+        "clearcoat_weight": 0.0,
+        "clearcoat_roughness": 0.0,
+        "clearcoat_ior": 1.5,
+        "subsurface_weight": 0.18,
+        "subsurface_radius_rgb": [
+          0.42,
+          0.36,
+          0.26
+        ],
+        "subsurface_anisotropy": 0.15,
+        "sheen_color": [
+          0.74,
+          0.7,
+          0.62
+        ],
+        "sheen_roughness": 0.42,
+        "anisotropy_strength": 0.0,
+        "anisotropy_rotation": 0.0,
+        "transmission_weight": 0.0,
+        "ior": 1.54,
+        "attenuation_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attenuation_distance": 0.0,
+        "thin_walled": false,
+        "thin_film_nm": 0.0,
+        "height_scale": 0.04,
+        "detail_scale_m": 0.006,
+        "detail_normal_strength": 1.1,
+        "detail_roughness_strength": 0.18,
+        "normal_alpha_height": true,
+        "occlusion_red_height": false
+      },
+      "procedural_dag_recipe": {
+        "schema": "qualia.material_dag/v1",
+        "seed": 1024,
+        "normal_convention": "opengl_y_up",
+        "udim_cols": 1,
+        "udim_rows": 1,
+        "target_svt_tiers": {
+          "H0": {
+            "resolution": 512,
+            "tile_size": 128,
+            "profile": "H0:RGBA8"
+          },
+          "H2": {
+            "resolution": 2048,
+            "tile_size": 128,
+            "profile": "H2:BC7"
+          },
+          "H3": {
+            "resolution": 4096,
+            "tile_size": 128,
+            "profile": "H3:BC7"
+          },
+          "H5": {
+            "resolution": 16384,
+            "tile_size": 128,
+            "profile": "H5:UASTC"
+          }
+        },
+        "params": {
+          "primary_op": "fbm",
+          "base_frequency": 16.0,
+          "octaves": 5,
+          "warp_strength": 0.3
+        },
+        "nodes": [
+          {
+            "id": "macro_field",
+            "op": "fbm",
+            "params": {
+              "frequency": 16.0,
+              "octaves": 5,
+              "persistence": 0.55,
+              "lacunarity": 2.05
+            },
+            "inputs": []
+          },
+          {
+            "id": "micro_detail",
+            "op": "noise_voronoi",
+            "params": {
+              "frequency": 56.0,
+              "octaves": 4
+            },
+            "inputs": []
+          },
+          {
+            "id": "warped_structure",
+            "op": "directional_warp",
+            "params": {
+              "angle_deg": 18.0,
+              "intensity": 0.3
+            },
+            "inputs": [
+              "macro_field",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "height_blend",
+            "op": "blend",
+            "params": {
+              "mode": "linear",
+              "weight": 0.35
+            },
+            "inputs": [
+              "warped_structure",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "albedo_modulation",
+            "op": "gradient_map",
+            "params": {
+              "spectral_anchor": "emf_visible_linear_rgb",
+              "contrast": 0.22
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "roughness_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.84,
+              "out_max": 0.98
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "normal_field",
+            "op": "normal",
+            "params": {
+              "strength": 1.2,
+              "convention": "opengl_y_up"
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "ao_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.45,
+              "out_max": 1.0
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          }
+        ],
+        "channel_bindings": {
+          "base_color": "albedo_modulation",
+          "normal": "normal_field",
+          "roughness": "roughness_field",
+          "occlusion": "ao_field",
+          "height": "height_blend"
+        }
+      },
+      "commons_maturity": {
+        "maturity_tier": "M1",
+        "maturity_class": "M1StructurallyAndCohortParameterized",
+        "attested_solely_by_probabilistic_agent": true,
+        "uses_legacy_hex_color_fallback": false,
+        "specialist_field_review_pending": true,
+        "empirical_citations": [
+          "Simpson, W. S. & Crawshaw, G. H. (2002) Wool: Science and Technology, Woodhead Publishing"
+        ],
+        "attestation_notes": "Composite wool felt parameterization from published wool thermal/acoustic ranges; pending bench spectrophotometry."
+      },
+      "licensing_odrl": {
+        "licence_class": "PC-PAYDOWN-1.0",
+        "spdx_base_notice": "CC-BY-NC-ND-4.0",
+        "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+        "perpetual_fees_prohibited": true,
+        "free_for_natural_persons": true,
+        "non_commercial_civics_free": true,
+        "offline_zero_cost_for_natural_persons": true,
+        "finite_recoupment_unit": "civics:SemanticUnit",
+        "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0",
+        "odrl_policy_iri": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#raw_merino_wool_felt",
+        "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+      },
+      "biochemical_profile": "Alpha-keratin crimped merino wool cuticle scales (marker_id=63)"
+    }
+  ]
+}

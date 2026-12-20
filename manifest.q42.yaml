@@ -43,6 +43,15 @@ declarative_catalogs:
     path: "data/catalogs/east_coast_study_sites.q42.yaml"
     schema: "yaml-ld-q42/v2"
     count: 8
+  hero_materials_catalog:
+    path: "materials/hero_materials_m64_spectral.q42.yaml"
+    schema: "yaml-ld-q42/v2"
+    count: 32
+    validator: "scripts/validate_hero_materials.py"
+  phase3_reference_vertical_slice:
+    path: "vertical_slice/phase3_reference_vertical_slice.q42.yaml"
+    schema: "yaml-ld-q42/v2"
+    place_kind: "STEP"
 
 geospatial_and_dem_assets:
   talbingo_dem_128: "data/geospatial/talbingo_128x128_elev_mm.bin"

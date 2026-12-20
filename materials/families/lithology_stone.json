@@ -1,0 +1,1582 @@
+{
+  "@context": {
+    "qdb": "https://ns.civics.au/qualiadb/core#",
+    "qprod": "https://ns.civics.au/qualiadb/production#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "pc": "https://ns.webcivics.net/permissive-commons/",
+    "civics": "https://ns.webcivics.net/civics#"
+  },
+  "@id": "did:q42:ecopunk:materials:family:lithology_stone:v1",
+  "@type": "qprod:HeroMaterialFamilyCatalog",
+  "schema": "qualia.ecopunk.hero-materials-family/v1",
+  "family": "lithology_stone",
+  "material_count": 5,
+  "waveband_profile": {
+    "name": "BROADBAND_SOLAR_THERMAL",
+    "profile_id": 0,
+    "bands_um": [
+      {
+        "band": 0,
+        "name": "UV",
+        "min_um": 0.28,
+        "max_um": 0.38,
+        "am15_w_m2": 50.0
+      },
+      {
+        "band": 1,
+        "name": "Vis-B",
+        "min_um": 0.38,
+        "max_um": 0.49,
+        "am15_w_m2": 140.0
+      },
+      {
+        "band": 2,
+        "name": "Vis-G",
+        "min_um": 0.49,
+        "max_um": 0.58,
+        "am15_w_m2": 130.0
+      },
+      {
+        "band": 3,
+        "name": "Vis-R",
+        "min_um": 0.58,
+        "max_um": 0.78,
+        "am15_w_m2": 200.0
+      },
+      {
+        "band": 4,
+        "name": "NIR",
+        "min_um": 0.78,
+        "max_um": 1.4,
+        "am15_w_m2": 320.0
+      },
+      {
+        "band": 5,
+        "name": "SWIR",
+        "min_um": 1.4,
+        "max_um": 2.5,
+        "am15_w_m2": 160.0
+      },
+      {
+        "band": 6,
+        "name": "MWIR",
+        "min_um": 3.0,
+        "max_um": 5.0,
+        "am15_w_m2": 0.0
+      },
+      {
+        "band": 7,
+        "name": "LWIR",
+        "min_um": 8.0,
+        "max_um": 14.0,
+        "am15_w_m2": 0.0
+      }
+    ]
+  },
+  "licensing_odrl": {
+    "licence_class": "PC-PAYDOWN-1.0",
+    "spdx_base_notice": "CC-BY-NC-ND-4.0",
+    "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+    "perpetual_fees_prohibited": true,
+    "free_for_natural_persons": true,
+    "non_commercial_civics_free": true,
+    "offline_zero_cost_for_natural_persons": true,
+    "finite_recoupment_unit": "civics:SemanticUnit",
+    "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0",
+    "odrl_policy_iri": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#family-lithology_stone",
+    "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+  },
+  "materials": [
+    {
+      "@id": "did:q42:ecopunk:material:cotter_granodiorite_weathered:v1",
+      "@type": "qdb:WaveMatterInteractionProfile",
+      "material_id": "cotter_granodiorite_weathered",
+      "numeric_matter_id": 1005,
+      "display_name": "Cotter Bend Weathered Granodiorite (Murrumbidgee Batholith)",
+      "family": "lithology_stone",
+      "entity_domain": "CharacterizedForm",
+      "multi_scale_layers": [
+        "L0Continuum",
+        "L3MolecularChemical",
+        "L5EcologicalGeomorphic"
+      ],
+      "summary": "Silurian Murrumbidgee Batholith granodiorite boulder surface with quartz-plagioclase-biotite micro-relief, aligned with etalon-render::matter64_emf::granite_rock.",
+      "matter64": {
+        "mass_density": 2650.0,
+        "youngs_modulus": 50000000000.0,
+        "shear_modulus": 20000000000.0,
+        "poisson_ratio": 0.25,
+        "moisture_turgor_ratio": 0.02,
+        "thermal_capacity": 790.0,
+        "thermal_conductivity": 2.9,
+        "yield_strength": 130000000.0,
+        "biochemical_marker_id": 0,
+        "dielectric_permittivity": 6.5,
+        "acoustic_velocity_shear": 3100.0,
+        "acoustic_velocity_bulk": 5950.0,
+        "damping_loss_factor": 0.015,
+        "porosity": 0.02,
+        "temperature_k": 293.15,
+        "thermal_emissivity_lwir": 0.92
+      },
+      "spectral_optical_bands": {
+        "waveband_profile": "BROADBAND_SOLAR_THERMAL",
+        "waveband_profile_id": 0,
+        "rho_band": [
+          0.14,
+          0.24,
+          0.25,
+          0.27,
+          0.3,
+          0.28,
+          0.1,
+          0.08
+        ],
+        "tau_band": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha_band": [
+          0.86,
+          0.76,
+          0.75,
+          0.73,
+          0.7,
+          0.72,
+          0.9,
+          0.92
+        ],
+        "visible_linear_rgb_emergent": [
+          0.27,
+          0.25,
+          0.24
+        ],
+        "solar_band_absorptance": 0.7321,
+        "solar_band_reflectance": 0.2679,
+        "thermal_lwir_emissivity": 0.92,
+        "refractive_index_real": 1.55,
+        "extinction_coeff": 0.05
+      },
+      "initial_emf_wave_state": {
+        "waveband_profile_id": 0,
+        "spectral_radiance": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.491011,
+          7.944285
+        ],
+        "polarization_stokes": [
+          152.831357,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase_coherence": 0.0,
+        "scattering_albedo": 0.2679,
+        "extinction_coeff": 0.05,
+        "refractive_index_real": 1.55,
+        "absorbed_power_w_m2": 0.0,
+        "solar_band_absorptance": 0.7321,
+        "thermal_lwir_emissivity": 0.92
+      },
+      "mat5_optical_layers": {
+        "base_roughness": 0.82,
+        "base_metallic": 0.0,
+        "clearcoat_weight": 0.0,
+        "clearcoat_roughness": 0.0,
+        "clearcoat_ior": 1.5,
+        "subsurface_weight": 0.0,
+        "subsurface_radius_rgb": [
+          1.0,
+          0.2,
+          0.1
+        ],
+        "subsurface_anisotropy": 0.0,
+        "sheen_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sheen_roughness": 0.5,
+        "anisotropy_strength": 0.0,
+        "anisotropy_rotation": 0.0,
+        "transmission_weight": 0.0,
+        "ior": 1.55,
+        "attenuation_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attenuation_distance": 0.0,
+        "thin_walled": false,
+        "thin_film_nm": 0.0,
+        "height_scale": 0.07,
+        "detail_scale_m": 0.04,
+        "detail_normal_strength": 1.25,
+        "detail_roughness_strength": 0.3,
+        "normal_alpha_height": true,
+        "occlusion_red_height": false
+      },
+      "procedural_dag_recipe": {
+        "schema": "qualia.material_dag/v1",
+        "seed": 1005,
+        "normal_convention": "opengl_y_up",
+        "udim_cols": 1,
+        "udim_rows": 1,
+        "target_svt_tiers": {
+          "H0": {
+            "resolution": 512,
+            "tile_size": 128,
+            "profile": "H0:RGBA8"
+          },
+          "H2": {
+            "resolution": 2048,
+            "tile_size": 128,
+            "profile": "H2:BC7"
+          },
+          "H3": {
+            "resolution": 4096,
+            "tile_size": 128,
+            "profile": "H3:BC7"
+          },
+          "H5": {
+            "resolution": 16384,
+            "tile_size": 128,
+            "profile": "H5:UASTC"
+          }
+        },
+        "params": {
+          "primary_op": "noise_voronoi",
+          "base_frequency": 5.5,
+          "octaves": 5,
+          "warp_strength": 0.3
+        },
+        "nodes": [
+          {
+            "id": "macro_field",
+            "op": "noise_voronoi",
+            "params": {
+              "frequency": 5.5,
+              "octaves": 5,
+              "persistence": 0.55,
+              "lacunarity": 2.05
+            },
+            "inputs": []
+          },
+          {
+            "id": "micro_detail",
+            "op": "fbm",
+            "params": {
+              "frequency": 19.25,
+              "octaves": 4
+            },
+            "inputs": []
+          },
+          {
+            "id": "warped_structure",
+            "op": "directional_warp",
+            "params": {
+              "angle_deg": 18.0,
+              "intensity": 0.3
+            },
+            "inputs": [
+              "macro_field",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "height_blend",
+            "op": "blend",
+            "params": {
+              "mode": "linear",
+              "weight": 0.35
+            },
+            "inputs": [
+              "warped_structure",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "albedo_modulation",
+            "op": "gradient_map",
+            "params": {
+              "spectral_anchor": "emf_visible_linear_rgb",
+              "contrast": 0.22
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "roughness_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.7,
+              "out_max": 0.92
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "normal_field",
+            "op": "normal",
+            "params": {
+              "strength": 1.5,
+              "convention": "opengl_y_up"
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "ao_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.45,
+              "out_max": 1.0
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          }
+        ],
+        "channel_bindings": {
+          "base_color": "albedo_modulation",
+          "normal": "normal_field",
+          "roughness": "roughness_field",
+          "occlusion": "ao_field",
+          "height": "height_blend"
+        }
+      },
+      "commons_maturity": {
+        "maturity_tier": "M2",
+        "maturity_class": "M2PhysicsAndPhenomenonCoupled",
+        "attested_solely_by_probabilistic_agent": false,
+        "uses_legacy_hex_color_fallback": false,
+        "specialist_field_review_pending": true,
+        "empirical_citations": [
+          "etalon-render::spectral::matter64_emf::WaveMatterPreset::granite_rock (WP-SOTA-12B accepted physics baseline)",
+          "USGS Spectral Library Version 7 (splib07b) granodiorite / granite spectra",
+          "Geoscience Australia Murrumbidgee Batholith petrophysical density & seismic tables"
+        ],
+        "attestation_notes": "Physics-coupled to WP-SOTA-12B granite_rock record and USGS splib07b reflectance bounds; pending Cotter Bend field core verification for M3."
+      },
+      "licensing_odrl": {
+        "licence_class": "PC-PAYDOWN-1.0",
+        "spdx_base_notice": "CC-BY-NC-ND-4.0",
+        "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+        "perpetual_fees_prohibited": true,
+        "free_for_natural_persons": true,
+        "non_commercial_civics_free": true,
+        "offline_zero_cost_for_natural_persons": true,
+        "finite_recoupment_unit": "civics:SemanticUnit",
+        "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0",
+        "odrl_policy_iri": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#cotter_granodiorite_weathered",
+        "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+      }
+    },
+    {
+      "@id": "did:q42:ecopunk:material:sydney_hawkesbury_sandstone:v1",
+      "@type": "qdb:WaveMatterInteractionProfile",
+      "material_id": "sydney_hawkesbury_sandstone",
+      "numeric_matter_id": 1006,
+      "display_name": "Sydney Basin Hawkesbury Quartzose Sandstone",
+      "family": "lithology_stone",
+      "entity_domain": "CharacterizedForm",
+      "multi_scale_layers": [
+        "L0Continuum",
+        "L3MolecularChemical",
+        "L5EcologicalGeomorphic"
+      ],
+      "summary": "Triassic Hawkesbury Sandstone with quartz grain sparkle, kaolinite-iron-oxide matrix, and cross-bedded sedimentary strata.",
+      "matter64": {
+        "mass_density": 2320.0,
+        "youngs_modulus": 21000000000.0,
+        "shear_modulus": 8400000000.0,
+        "poisson_ratio": 0.25,
+        "moisture_turgor_ratio": 0.06,
+        "thermal_capacity": 920.0,
+        "thermal_conductivity": 2.1,
+        "yield_strength": 55000000.0,
+        "biochemical_marker_id": 0,
+        "dielectric_permittivity": 5.2,
+        "acoustic_velocity_shear": 1900.0,
+        "acoustic_velocity_bulk": 3300.0,
+        "damping_loss_factor": 0.028,
+        "porosity": 0.14,
+        "temperature_k": 293.15,
+        "thermal_emissivity_lwir": 0.93
+      },
+      "spectral_optical_bands": {
+        "waveband_profile": "BROADBAND_SOLAR_THERMAL",
+        "waveband_profile_id": 0,
+        "rho_band": [
+          0.1,
+          0.22,
+          0.31,
+          0.44,
+          0.52,
+          0.43,
+          0.09,
+          0.07
+        ],
+        "tau_band": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha_band": [
+          0.9,
+          0.78,
+          0.69,
+          0.56,
+          0.48,
+          0.57,
+          0.91,
+          0.93
+        ],
+        "visible_linear_rgb_emergent": [
+          0.44,
+          0.31,
+          0.22
+        ],
+        "solar_band_absorptance": 0.6007,
+        "solar_band_reflectance": 0.3993,
+        "thermal_lwir_emissivity": 0.93,
+        "refractive_index_real": 1.54,
+        "extinction_coeff": 0.04
+      },
+      "initial_emf_wave_state": {
+        "waveband_profile_id": 0,
+        "spectral_radiance": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.496466,
+          8.030636
+        ],
+        "polarization_stokes": [
+          154.49331,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase_coherence": 0.0,
+        "scattering_albedo": 0.3993,
+        "extinction_coeff": 0.04,
+        "refractive_index_real": 1.54,
+        "absorbed_power_w_m2": 0.0,
+        "solar_band_absorptance": 0.6007,
+        "thermal_lwir_emissivity": 0.93
+      },
+      "mat5_optical_layers": {
+        "base_roughness": 0.86,
+        "base_metallic": 0.0,
+        "clearcoat_weight": 0.0,
+        "clearcoat_roughness": 0.0,
+        "clearcoat_ior": 1.5,
+        "subsurface_weight": 0.0,
+        "subsurface_radius_rgb": [
+          1.0,
+          0.2,
+          0.1
+        ],
+        "subsurface_anisotropy": 0.0,
+        "sheen_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sheen_roughness": 0.5,
+        "anisotropy_strength": 0.0,
+        "anisotropy_rotation": 0.0,
+        "transmission_weight": 0.0,
+        "ior": 1.54,
+        "attenuation_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attenuation_distance": 0.0,
+        "thin_walled": false,
+        "thin_film_nm": 0.0,
+        "height_scale": 0.065,
+        "detail_scale_m": 0.03,
+        "detail_normal_strength": 1.15,
+        "detail_roughness_strength": 0.25,
+        "normal_alpha_height": true,
+        "occlusion_red_height": false
+      },
+      "procedural_dag_recipe": {
+        "schema": "qualia.material_dag/v1",
+        "seed": 1006,
+        "normal_convention": "opengl_y_up",
+        "udim_cols": 1,
+        "udim_rows": 1,
+        "target_svt_tiers": {
+          "H0": {
+            "resolution": 512,
+            "tile_size": 128,
+            "profile": "H0:RGBA8"
+          },
+          "H2": {
+            "resolution": 2048,
+            "tile_size": 128,
+            "profile": "H2:BC7"
+          },
+          "H3": {
+            "resolution": 4096,
+            "tile_size": 128,
+            "profile": "H3:BC7"
+          },
+          "H5": {
+            "resolution": 16384,
+            "tile_size": 128,
+            "profile": "H5:UASTC"
+          }
+        },
+        "params": {
+          "primary_op": "fbm",
+          "base_frequency": 4.8,
+          "octaves": 5,
+          "warp_strength": 0.38
+        },
+        "nodes": [
+          {
+            "id": "macro_field",
+            "op": "fbm",
+            "params": {
+              "frequency": 4.8,
+              "octaves": 5,
+              "persistence": 0.55,
+              "lacunarity": 2.05
+            },
+            "inputs": []
+          },
+          {
+            "id": "micro_detail",
+            "op": "noise_voronoi",
+            "params": {
+              "frequency": 16.8,
+              "octaves": 4
+            },
+            "inputs": []
+          },
+          {
+            "id": "directional_grain",
+            "op": "directional_blur",
+            "params": {
+              "angle_deg": 0.0,
+              "intensity": 0.38
+            },
+            "inputs": [
+              "macro_field"
+            ]
+          },
+          {
+            "id": "height_blend",
+            "op": "blend",
+            "params": {
+              "mode": "linear",
+              "weight": 0.35
+            },
+            "inputs": [
+              "directional_grain",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "albedo_modulation",
+            "op": "gradient_map",
+            "params": {
+              "spectral_anchor": "emf_visible_linear_rgb",
+              "contrast": 0.22
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "roughness_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.76,
+              "out_max": 0.94
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "normal_field",
+            "op": "normal",
+            "params": {
+              "strength": 1.4,
+              "convention": "opengl_y_up"
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "ao_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.45,
+              "out_max": 1.0
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          }
+        ],
+        "channel_bindings": {
+          "base_color": "albedo_modulation",
+          "normal": "normal_field",
+          "roughness": "roughness_field",
+          "occlusion": "ao_field",
+          "height": "height_blend"
+        }
+      },
+      "commons_maturity": {
+        "maturity_tier": "M2",
+        "maturity_class": "M2PhysicsAndPhenomenonCoupled",
+        "attested_solely_by_probabilistic_agent": false,
+        "uses_legacy_hex_color_fallback": false,
+        "specialist_field_review_pending": true,
+        "empirical_citations": [
+          "Pells, P. J. N. (2004) Substance and mass properties for the design of engineering structures in the Hawkesbury Sandstone, Australian Geomechanics",
+          "USGS Spectral Library Version 7 (splib07b) quartzose ferric sandstone spectra"
+        ],
+        "attestation_notes": "Backed by published Hawkesbury Sandstone geotechnical and spectral constants; awaits field review for M3."
+      },
+      "licensing_odrl": {
+        "licence_class": "PC-PAYDOWN-1.0",
+        "spdx_base_notice": "CC-BY-NC-ND-4.0",
+        "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+        "perpetual_fees_prohibited": true,
+        "free_for_natural_persons": true,
+        "non_commercial_civics_free": true,
+        "offline_zero_cost_for_natural_persons": true,
+        "finite_recoupment_unit": "civics:SemanticUnit",
+        "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0",
+        "odrl_policy_iri": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#sydney_hawkesbury_sandstone",
+        "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+      }
+    },
+    {
+      "@id": "did:q42:ecopunk:material:columnar_basalt_dark:v1",
+      "@type": "qdb:WaveMatterInteractionProfile",
+      "material_id": "columnar_basalt_dark",
+      "numeric_matter_id": 1007,
+      "display_name": "Monaro Tholeiitic Columnar Basalt (Dark Mafic)",
+      "family": "lithology_stone",
+      "entity_domain": "CharacterizedForm",
+      "multi_scale_layers": [
+        "L0Continuum",
+        "L3MolecularChemical",
+        "L5EcologicalGeomorphic"
+      ],
+      "summary": "Dense aphanitic dark mafic columnar basalt with low solar reflectance, high thermal mass, and hexagonal fracture planes.",
+      "matter64": {
+        "mass_density": 2950.0,
+        "youngs_modulus": 72000000000.0,
+        "shear_modulus": 28800000000.0,
+        "poisson_ratio": 0.25,
+        "moisture_turgor_ratio": 0.01,
+        "thermal_capacity": 840.0,
+        "thermal_conductivity": 1.8,
+        "yield_strength": 200000000.0,
+        "biochemical_marker_id": 0,
+        "dielectric_permittivity": 8.2,
+        "acoustic_velocity_shear": 3125.0,
+        "acoustic_velocity_bulk": 5420.0,
+        "damping_loss_factor": 0.012,
+        "porosity": 0.015,
+        "temperature_k": 293.15,
+        "thermal_emissivity_lwir": 0.94
+      },
+      "spectral_optical_bands": {
+        "waveband_profile": "BROADBAND_SOLAR_THERMAL",
+        "waveband_profile_id": 0,
+        "rho_band": [
+          0.05,
+          0.08,
+          0.09,
+          0.1,
+          0.12,
+          0.13,
+          0.07,
+          0.06
+        ],
+        "tau_band": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha_band": [
+          0.95,
+          0.92,
+          0.91,
+          0.9,
+          0.88,
+          0.87,
+          0.93,
+          0.94
+        ],
+        "visible_linear_rgb_emergent": [
+          0.1,
+          0.09,
+          0.08
+        ],
+        "solar_band_absorptance": 0.8954,
+        "solar_band_reflectance": 0.1046,
+        "thermal_lwir_emissivity": 0.94,
+        "refractive_index_real": 1.6,
+        "extinction_coeff": 0.14
+      },
+      "initial_emf_wave_state": {
+        "waveband_profile_id": 0,
+        "spectral_radiance": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.507378,
+          8.116987
+        ],
+        "polarization_stokes": [
+          156.18955,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase_coherence": 0.0,
+        "scattering_albedo": 0.1046,
+        "extinction_coeff": 0.14,
+        "refractive_index_real": 1.6,
+        "absorbed_power_w_m2": 0.0,
+        "solar_band_absorptance": 0.8954,
+        "thermal_lwir_emissivity": 0.94
+      },
+      "mat5_optical_layers": {
+        "base_roughness": 0.76,
+        "base_metallic": 0.0,
+        "clearcoat_weight": 0.0,
+        "clearcoat_roughness": 0.0,
+        "clearcoat_ior": 1.5,
+        "subsurface_weight": 0.0,
+        "subsurface_radius_rgb": [
+          1.0,
+          0.2,
+          0.1
+        ],
+        "subsurface_anisotropy": 0.0,
+        "sheen_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sheen_roughness": 0.5,
+        "anisotropy_strength": 0.0,
+        "anisotropy_rotation": 0.0,
+        "transmission_weight": 0.0,
+        "ior": 1.6,
+        "attenuation_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attenuation_distance": 0.0,
+        "thin_walled": false,
+        "thin_film_nm": 0.0,
+        "height_scale": 0.055,
+        "detail_scale_m": 0.045,
+        "detail_normal_strength": 1.1,
+        "detail_roughness_strength": 0.22,
+        "normal_alpha_height": true,
+        "occlusion_red_height": false
+      },
+      "procedural_dag_recipe": {
+        "schema": "qualia.material_dag/v1",
+        "seed": 1007,
+        "normal_convention": "opengl_y_up",
+        "udim_cols": 1,
+        "udim_rows": 1,
+        "target_svt_tiers": {
+          "H0": {
+            "resolution": 512,
+            "tile_size": 128,
+            "profile": "H0:RGBA8"
+          },
+          "H2": {
+            "resolution": 2048,
+            "tile_size": 128,
+            "profile": "H2:BC7"
+          },
+          "H3": {
+            "resolution": 4096,
+            "tile_size": 128,
+            "profile": "H3:BC7"
+          },
+          "H5": {
+            "resolution": 16384,
+            "tile_size": 128,
+            "profile": "H5:UASTC"
+          }
+        },
+        "params": {
+          "primary_op": "noise_voronoi",
+          "base_frequency": 3.5,
+          "octaves": 4,
+          "warp_strength": 0.2
+        },
+        "nodes": [
+          {
+            "id": "macro_field",
+            "op": "noise_voronoi",
+            "params": {
+              "frequency": 3.5,
+              "octaves": 4,
+              "persistence": 0.55,
+              "lacunarity": 2.05
+            },
+            "inputs": []
+          },
+          {
+            "id": "micro_detail",
+            "op": "fbm",
+            "params": {
+              "frequency": 12.25,
+              "octaves": 3
+            },
+            "inputs": []
+          },
+          {
+            "id": "warped_structure",
+            "op": "directional_warp",
+            "params": {
+              "angle_deg": 18.0,
+              "intensity": 0.2
+            },
+            "inputs": [
+              "macro_field",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "height_blend",
+            "op": "blend",
+            "params": {
+              "mode": "linear",
+              "weight": 0.35
+            },
+            "inputs": [
+              "warped_structure",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "albedo_modulation",
+            "op": "gradient_map",
+            "params": {
+              "spectral_anchor": "emf_visible_linear_rgb",
+              "contrast": 0.22
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "roughness_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.64,
+              "out_max": 0.86
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "normal_field",
+            "op": "normal",
+            "params": {
+              "strength": 1.3,
+              "convention": "opengl_y_up"
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "ao_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.45,
+              "out_max": 1.0
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          }
+        ],
+        "channel_bindings": {
+          "base_color": "albedo_modulation",
+          "normal": "normal_field",
+          "roughness": "roughness_field",
+          "occlusion": "ao_field",
+          "height": "height_blend"
+        }
+      },
+      "commons_maturity": {
+        "maturity_tier": "M2",
+        "maturity_class": "M2PhysicsAndPhenomenonCoupled",
+        "attested_solely_by_probabilistic_agent": false,
+        "uses_legacy_hex_color_fallback": false,
+        "specialist_field_review_pending": true,
+        "empirical_citations": [
+          "Carmichael, R. S. (1989) Practical Handbook of Physical Properties of Rocks and Minerals, CRC Press",
+          "USGS Spectral Library Version 7 (splib07b) dark tholeiitic basalt reflectance & thermal emissivity"
+        ],
+        "attestation_notes": "Backed by CRC petrophysical handbook and USGS splib07b basalt constants; pending field attestation for M3."
+      },
+      "licensing_odrl": {
+        "licence_class": "PC-PAYDOWN-1.0",
+        "spdx_base_notice": "CC-BY-NC-ND-4.0",
+        "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+        "perpetual_fees_prohibited": true,
+        "free_for_natural_persons": true,
+        "non_commercial_civics_free": true,
+        "offline_zero_cost_for_natural_persons": true,
+        "finite_recoupment_unit": "civics:SemanticUnit",
+        "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0",
+        "odrl_policy_iri": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#columnar_basalt_dark",
+        "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+      }
+    },
+    {
+      "@id": "did:q42:ecopunk:material:river_quartzite_cobble:v1",
+      "@type": "qdb:WaveMatterInteractionProfile",
+      "material_id": "river_quartzite_cobble",
+      "numeric_matter_id": 1008,
+      "display_name": "Water-Tumbled River Quartzite Cobble",
+      "family": "lithology_stone",
+      "entity_domain": "CharacterizedForm",
+      "multi_scale_layers": [
+        "L0Continuum",
+        "L3MolecularChemical",
+        "L5EcologicalGeomorphic"
+      ],
+      "summary": "Smooth, high-quartz fluvial cobble from montane riffle bars with damp glossy clearcoat sheen and high thermal conductivity.",
+      "matter64": {
+        "mass_density": 2640.0,
+        "youngs_modulus": 78000000000.0,
+        "shear_modulus": 33000000000.0,
+        "poisson_ratio": 0.18,
+        "moisture_turgor_ratio": 0.03,
+        "thermal_capacity": 750.0,
+        "thermal_conductivity": 5.2,
+        "yield_strength": 220000000.0,
+        "biochemical_marker_id": 0,
+        "dielectric_permittivity": 4.6,
+        "acoustic_velocity_shear": 3535.0,
+        "acoustic_velocity_bulk": 5660.0,
+        "damping_loss_factor": 0.008,
+        "porosity": 0.008,
+        "temperature_k": 293.15,
+        "thermal_emissivity_lwir": 0.9
+      },
+      "spectral_optical_bands": {
+        "waveband_profile": "BROADBAND_SOLAR_THERMAL",
+        "waveband_profile_id": 0,
+        "rho_band": [
+          0.16,
+          0.3,
+          0.33,
+          0.35,
+          0.39,
+          0.36,
+          0.11,
+          0.1
+        ],
+        "tau_band": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha_band": [
+          0.84,
+          0.7,
+          0.67,
+          0.65,
+          0.61,
+          0.64,
+          0.89,
+          0.9
+        ],
+        "visible_linear_rgb_emergent": [
+          0.35,
+          0.33,
+          0.3
+        ],
+        "solar_band_absorptance": 0.6547,
+        "solar_band_reflectance": 0.3453,
+        "thermal_lwir_emissivity": 0.9,
+        "refractive_index_real": 1.544,
+        "extinction_coeff": 0.02
+      },
+      "initial_emf_wave_state": {
+        "waveband_profile_id": 0,
+        "spectral_radiance": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.485555,
+          7.771584
+        ],
+        "polarization_stokes": [
+          149.541739,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase_coherence": 0.0,
+        "scattering_albedo": 0.3453,
+        "extinction_coeff": 0.02,
+        "refractive_index_real": 1.544,
+        "absorbed_power_w_m2": 0.0,
+        "solar_band_absorptance": 0.6547,
+        "thermal_lwir_emissivity": 0.9
+      },
+      "mat5_optical_layers": {
+        "base_roughness": 0.42,
+        "base_metallic": 0.0,
+        "clearcoat_weight": 0.25,
+        "clearcoat_roughness": 0.18,
+        "clearcoat_ior": 1.333,
+        "subsurface_weight": 0.0,
+        "subsurface_radius_rgb": [
+          1.0,
+          0.2,
+          0.1
+        ],
+        "subsurface_anisotropy": 0.0,
+        "sheen_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sheen_roughness": 0.5,
+        "anisotropy_strength": 0.0,
+        "anisotropy_rotation": 0.0,
+        "transmission_weight": 0.0,
+        "ior": 1.544,
+        "attenuation_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attenuation_distance": 0.0,
+        "thin_walled": false,
+        "thin_film_nm": 0.0,
+        "height_scale": 0.03,
+        "detail_scale_m": 0.035,
+        "detail_normal_strength": 0.65,
+        "detail_roughness_strength": 0.18,
+        "normal_alpha_height": true,
+        "occlusion_red_height": false
+      },
+      "procedural_dag_recipe": {
+        "schema": "qualia.material_dag/v1",
+        "seed": 1008,
+        "normal_convention": "opengl_y_up",
+        "udim_cols": 1,
+        "udim_rows": 1,
+        "target_svt_tiers": {
+          "H0": {
+            "resolution": 512,
+            "tile_size": 128,
+            "profile": "H0:RGBA8"
+          },
+          "H2": {
+            "resolution": 2048,
+            "tile_size": 128,
+            "profile": "H2:BC7"
+          },
+          "H3": {
+            "resolution": 4096,
+            "tile_size": 128,
+            "profile": "H3:BC7"
+          },
+          "H5": {
+            "resolution": 16384,
+            "tile_size": 128,
+            "profile": "H5:UASTC"
+          }
+        },
+        "params": {
+          "primary_op": "noise_voronoi",
+          "base_frequency": 6.0,
+          "octaves": 4,
+          "warp_strength": 0.18
+        },
+        "nodes": [
+          {
+            "id": "macro_field",
+            "op": "noise_voronoi",
+            "params": {
+              "frequency": 6.0,
+              "octaves": 4,
+              "persistence": 0.55,
+              "lacunarity": 2.05
+            },
+            "inputs": []
+          },
+          {
+            "id": "micro_detail",
+            "op": "fbm",
+            "params": {
+              "frequency": 21.0,
+              "octaves": 3
+            },
+            "inputs": []
+          },
+          {
+            "id": "warped_structure",
+            "op": "directional_warp",
+            "params": {
+              "angle_deg": 18.0,
+              "intensity": 0.18
+            },
+            "inputs": [
+              "macro_field",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "height_blend",
+            "op": "blend",
+            "params": {
+              "mode": "linear",
+              "weight": 0.35
+            },
+            "inputs": [
+              "warped_structure",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "albedo_modulation",
+            "op": "gradient_map",
+            "params": {
+              "spectral_anchor": "emf_visible_linear_rgb",
+              "contrast": 0.22
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "roughness_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.3,
+              "out_max": 0.54
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "normal_field",
+            "op": "normal",
+            "params": {
+              "strength": 0.8,
+              "convention": "opengl_y_up"
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "ao_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.45,
+              "out_max": 1.0
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          }
+        ],
+        "channel_bindings": {
+          "base_color": "albedo_modulation",
+          "normal": "normal_field",
+          "roughness": "roughness_field",
+          "occlusion": "ao_field",
+          "height": "height_blend"
+        }
+      },
+      "commons_maturity": {
+        "maturity_tier": "M2",
+        "maturity_class": "M2PhysicsAndPhenomenonCoupled",
+        "attested_solely_by_probabilistic_agent": false,
+        "uses_legacy_hex_color_fallback": false,
+        "specialist_field_review_pending": true,
+        "empirical_citations": [
+          "Carmichael, R. S. (1989) Practical Handbook of Physical Properties of Rocks and Minerals (Quartzite)",
+          "USGS Spectral Library Version 7 (splib07b) quartzite optical/LWIR constants"
+        ],
+        "attestation_notes": "Calibrated from CRC quartzite elastic/thermal constants and USGS splib07b spectra; pending Cotter Bend cobble bar field review for M3."
+      },
+      "licensing_odrl": {
+        "licence_class": "PC-PAYDOWN-1.0",
+        "spdx_base_notice": "CC-BY-NC-ND-4.0",
+        "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+        "perpetual_fees_prohibited": true,
+        "free_for_natural_persons": true,
+        "non_commercial_civics_free": true,
+        "offline_zero_cost_for_natural_persons": true,
+        "finite_recoupment_unit": "civics:SemanticUnit",
+        "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0",
+        "odrl_policy_iri": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#river_quartzite_cobble",
+        "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+      }
+    },
+    {
+      "@id": "did:q42:ecopunk:material:wet_riverbed_silt_clay:v1",
+      "@type": "qdb:WaveMatterInteractionProfile",
+      "material_id": "wet_riverbed_silt_clay",
+      "numeric_matter_id": 1009,
+      "display_name": "Saturated Alluvial Riverbed Silt-Clay",
+      "family": "lithology_stone",
+      "entity_domain": "CharacterizedForm",
+      "multi_scale_layers": [
+        "L0Continuum",
+        "L2SoftBodyFluid",
+        "L5EcologicalGeomorphic"
+      ],
+      "summary": "Water-saturated alluvial riverbed silt-clay exhibiting shoreline wetness darkening, low roughness capillary film, and high dielectric permittivity.",
+      "matter64": {
+        "mass_density": 1850.0,
+        "youngs_modulus": 45000000.0,
+        "shear_modulus": 15000000.0,
+        "poisson_ratio": 0.45,
+        "moisture_turgor_ratio": 0.88,
+        "thermal_capacity": 1780.0,
+        "thermal_conductivity": 1.35,
+        "yield_strength": 120000.0,
+        "biochemical_marker_id": 0,
+        "dielectric_permittivity": 28.0,
+        "acoustic_velocity_shear": 90.0,
+        "acoustic_velocity_bulk": 1540.0,
+        "damping_loss_factor": 0.22,
+        "porosity": 0.44,
+        "temperature_k": 293.15,
+        "thermal_emissivity_lwir": 0.97
+      },
+      "spectral_optical_bands": {
+        "waveband_profile": "BROADBAND_SOLAR_THERMAL",
+        "waveband_profile_id": 0,
+        "rho_band": [
+          0.03,
+          0.06,
+          0.08,
+          0.11,
+          0.16,
+          0.08,
+          0.04,
+          0.03
+        ],
+        "tau_band": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha_band": [
+          0.97,
+          0.94,
+          0.92,
+          0.89,
+          0.84,
+          0.92,
+          0.96,
+          0.97
+        ],
+        "visible_linear_rgb_emergent": [
+          0.11,
+          0.08,
+          0.06
+        ],
+        "solar_band_absorptance": 0.8937,
+        "solar_band_reflectance": 0.1063,
+        "thermal_lwir_emissivity": 0.97,
+        "refractive_index_real": 1.44,
+        "extinction_coeff": 0.11
+      },
+      "initial_emf_wave_state": {
+        "waveband_profile_id": 0,
+        "spectral_radiance": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.523745,
+          8.37604
+        ],
+        "polarization_stokes": [
+          161.175421,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase_coherence": 0.0,
+        "scattering_albedo": 0.1063,
+        "extinction_coeff": 0.11,
+        "refractive_index_real": 1.44,
+        "absorbed_power_w_m2": 0.0,
+        "solar_band_absorptance": 0.8937,
+        "thermal_lwir_emissivity": 0.97
+      },
+      "mat5_optical_layers": {
+        "base_roughness": 0.26,
+        "base_metallic": 0.0,
+        "clearcoat_weight": 0.65,
+        "clearcoat_roughness": 0.12,
+        "clearcoat_ior": 1.333,
+        "subsurface_weight": 0.0,
+        "subsurface_radius_rgb": [
+          1.0,
+          0.2,
+          0.1
+        ],
+        "subsurface_anisotropy": 0.0,
+        "sheen_color": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sheen_roughness": 0.5,
+        "anisotropy_strength": 0.0,
+        "anisotropy_rotation": 0.0,
+        "transmission_weight": 0.0,
+        "ior": 1.44,
+        "attenuation_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "attenuation_distance": 0.0,
+        "thin_walled": false,
+        "thin_film_nm": 0.0,
+        "height_scale": 0.03,
+        "detail_scale_m": 0.04,
+        "detail_normal_strength": 0.55,
+        "detail_roughness_strength": 0.2,
+        "normal_alpha_height": true,
+        "occlusion_red_height": false
+      },
+      "procedural_dag_recipe": {
+        "schema": "qualia.material_dag/v1",
+        "seed": 1009,
+        "normal_convention": "opengl_y_up",
+        "udim_cols": 1,
+        "udim_rows": 1,
+        "target_svt_tiers": {
+          "H0": {
+            "resolution": 512,
+            "tile_size": 128,
+            "profile": "H0:RGBA8"
+          },
+          "H2": {
+            "resolution": 2048,
+            "tile_size": 128,
+            "profile": "H2:BC7"
+          },
+          "H3": {
+            "resolution": 4096,
+            "tile_size": 128,
+            "profile": "H3:BC7"
+          },
+          "H5": {
+            "resolution": 16384,
+            "tile_size": 128,
+            "profile": "H5:UASTC"
+          }
+        },
+        "params": {
+          "primary_op": "fbm",
+          "base_frequency": 5.0,
+          "octaves": 4,
+          "warp_strength": 0.35
+        },
+        "nodes": [
+          {
+            "id": "macro_field",
+            "op": "fbm",
+            "params": {
+              "frequency": 5.0,
+              "octaves": 4,
+              "persistence": 0.55,
+              "lacunarity": 2.05
+            },
+            "inputs": []
+          },
+          {
+            "id": "micro_detail",
+            "op": "noise_voronoi",
+            "params": {
+              "frequency": 17.5,
+              "octaves": 3
+            },
+            "inputs": []
+          },
+          {
+            "id": "warped_structure",
+            "op": "directional_warp",
+            "params": {
+              "angle_deg": 18.0,
+              "intensity": 0.35
+            },
+            "inputs": [
+              "macro_field",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "height_blend",
+            "op": "blend",
+            "params": {
+              "mode": "linear",
+              "weight": 0.35
+            },
+            "inputs": [
+              "warped_structure",
+              "micro_detail"
+            ]
+          },
+          {
+            "id": "albedo_modulation",
+            "op": "gradient_map",
+            "params": {
+              "spectral_anchor": "emf_visible_linear_rgb",
+              "contrast": 0.22
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "roughness_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.14,
+              "out_max": 0.42
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "normal_field",
+            "op": "normal",
+            "params": {
+              "strength": 0.7,
+              "convention": "opengl_y_up"
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          },
+          {
+            "id": "ao_field",
+            "op": "levels",
+            "params": {
+              "out_min": 0.45,
+              "out_max": 1.0
+            },
+            "inputs": [
+              "height_blend"
+            ]
+          }
+        ],
+        "channel_bindings": {
+          "base_color": "albedo_modulation",
+          "normal": "normal_field",
+          "roughness": "roughness_field",
+          "occlusion": "ao_field",
+          "height": "height_blend"
+        }
+      },
+      "commons_maturity": {
+        "maturity_tier": "M1",
+        "maturity_class": "M1StructurallyAndCohortParameterized",
+        "attested_solely_by_probabilistic_agent": true,
+        "uses_legacy_hex_color_fallback": false,
+        "specialist_field_review_pending": true,
+        "empirical_citations": [
+          "SLGA Soil & Landscape Grid of Australia alluvial silt-clay bulk density & moisture priors",
+          "Hillel, D. (2004) Introduction to Environmental Soil Physics (wet clay thermal conductivity)"
+        ],
+        "attestation_notes": "Site-composite wet alluvial parameterization from SLGA/Hillel priors; requires local sediment moisture-curve verification before M2/M3."
+      },
+      "licensing_odrl": {
+        "licence_class": "PC-PAYDOWN-1.0",
+        "spdx_base_notice": "CC-BY-NC-ND-4.0",
+        "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+        "perpetual_fees_prohibited": true,
+        "free_for_natural_persons": true,
+        "non_commercial_civics_free": true,
+        "offline_zero_cost_for_natural_persons": true,
+        "finite_recoupment_unit": "civics:SemanticUnit",
+        "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0",
+        "odrl_policy_iri": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#wet_riverbed_silt_clay",
+        "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+      }
+    }
+  ]
+}

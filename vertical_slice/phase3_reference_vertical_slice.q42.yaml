@@ -1,0 +1,410 @@
+%YAML 1.2
+---
+"@context":
+  qdb: "https://ns.civics.au/qualiadb/core#"
+  qhmc: "https://ns.civics.au/qualiadb/hmc-index#"
+  qrel: "https://ns.civics.au/qualiadb/relations#"
+  qinst: "https://ns.civics.au/qualiadb/semantic-instruments#"
+  qprod: "https://ns.civics.au/qualiadb/production#"
+  qstream: "https://ns.civics.au/qualiadb/adaptive-streaming#"
+  etalon: "https://ns.civics.au/etalon/compute#"
+  anvil: "https://ns.civics.au/anvil/hardware#"
+  eco: "https://qualia.io/ontology/ecopunk#"
+  odrl: "http://www.w3.org/ns/odrl/2/"
+  prov: "http://www.w3.org/ns/prov#"
+  pc: "https://ns.webcivics.net/permissive-commons/"
+  civics: "https://ns.webcivics.net/civics#"
+"@id": "did:q42:ecopunk:place:phase3-reference-vertical-slice:v1"
+"@type": "qdb:CharacterizedPlace"
+schema: "yaml-ld-q42/v2"
+work_packet: "WP-SOTA-19"
+place_kind: "STEP"
+title: "Phase 3 Reference Vertical Slice — Multi-Cohort Eucalyptus STEM-E & Differential Solar-Wind Thermal EngineeredTwin Benchmark"
+copyright: "Copyright (c) 2026 Timothy Charles Holborn"
+license: "CC-BY-NC-ND-4.0"
+
+licensing_odrl:
+  licence_class: "PC-PAYDOWN-1.0"
+  spdx_base_notice: "CC-BY-NC-ND-4.0"
+  copyright: "Copyright (c) 2026 Timothy Charles Holborn"
+  perpetual_fees_prohibited: true
+  free_for_natural_persons: true
+  non_commercial_civics_free: true
+  offline_zero_cost_for_natural_persons: true
+  finite_recoupment_unit: "civics:SemanticUnit"
+  "odrl:Policy": "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0"
+  odrl_policy_iri: "https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0#phase3-reference-vertical-slice"
+  "prov:wasAttributedTo": "did:q42:person:timothy-holborn"
+
+material_catalog_ref: "materials/hero_materials_m64_spectral.q42.yaml"
+
+geodetic_anchor:
+  crs: "EPSG:7844 (GDA2020) / AHD"
+  site_name: "Cotter Bend Riparian Bench (Reference Characterization Study Site)"
+  latitude_deg: -35.3248
+  longitude_deg: 148.9412
+  elevation_ahd_m: 472.0
+  terrain_substrate_materials:
+    - "cotter_granodiorite_weathered"
+    - "river_quartzite_cobble"
+    - "wet_riverbed_silt_clay"
+    - "eucalypt_dry_leaf_litter"
+    - "damp_riparian_humus"
+    - "clear_freshwater_river"
+
+# =============================================================================
+# 1. Unified CorrelatedWindField & InstructiveDirectionEnvelope (WP-SOTA-16)
+# =============================================================================
+correlated_wind_field:
+  "@id": "did:q42:ecopunk:field:cotter-bend-correlated-wind:v1"
+  "@type": "qdb:CorrelatedWindField"
+  zero_cpu_readback_required: true
+  fluid_pressure_field:
+    cell_origin: [-32.0, -32.0, 0.0, 293.15]       # xyz = world origin (m), w = ambient_temp_k
+    cell_dimensions: [1.0, 1.0, 1.0, 0.48]         # xyz = cell size (m), w = relative_humidity [0, 1]
+    grid_resolution: [64, 64, 32, 0]               # Nx, Ny, Nz, sim_tick_low32
+  instructive_direction_envelopes:
+    - envelope_id: "steady_riparian_breeze"
+      mode: "aura"
+      origin_and_radius: [0.0, 0.0, 8.0, 48.0]
+      wind_vector_and_gust: [3.2, 0.6, 0.0, -18.0] # m/s macro airflow u(x,t), pressure_trough_pa
+      time_bounds_and_phase: [0.0, 600.0, 0.18, 0.05]
+      cohort_mask_and_flags: [4294967295, 0, 1, 7] # 0xFFFF_FFFF = all cohorts
+    - envelope_id: "advecting_katabatic_gust_pulse"
+      mode: "pulse"
+      origin_and_radius: [-12.0, 4.0, 10.0, 24.0]
+      wind_vector_and_gust: [7.8, 1.4, -0.3, -64.0]
+      time_bounds_and_phase: [12.0, 8.0, 0.36, 0.12]
+      cohort_mask_and_flags: [4294967295, 1, 1, 7]
+  six_couplings:
+    - "phase_lagged_cohort_aero_mechanics_ei_r4"
+    - "forced_convective_cooling_hc_u_ts_minus_ta"
+    - "evaporative_stomatal_latent_flux_le"
+    - "particulate_pollen_advection"
+    - "gpu_foliar_flutter_kinetic_energy_to_qac_aero_acoustics"
+    - "capillary_water_fresnel_sun_glint"
+
+# =============================================================================
+# 2. Multi-Cohort Eucalyptus viminalis STEM-E Characterized Form
+# =============================================================================
+eucalyptus_stem_e:
+  "@id": "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:v1"
+  "@type": "qdb:CharacterizedForm"
+  entity_kind: "STEM-E"
+  taxon_scientific_name: "Eucalyptus viminalis"
+  common_name: "Ribbon Gum / Manna Gum (Riparian Mature Specimen)"
+  height_m: 28.5
+  crown_radius_m: 9.2
+  scale_bounds_m: [1.0e-6, 100.0]
+  foliar_biochemical_profile:
+    material_id: "eucalyptus_glaucous_leaf_saponin"
+    biochemical_marker_id: 42
+    epicuticular_chemistry: "beta-diketone glaucous wax bloom, saponin surfactant cuticle, 1,8-cineole foliar oil glands"
+    stomatal_conductance_mol_m2_s: 0.24
+
+  # Diameter-grouped StructuralCohortSelector entries matching frozen 32-byte CohortDescriptor
+  # Flexural rigidity EI = E * (pi * r_rep^4 / 4) verified against referenced Matter64Record.youngs_modulus
+  structural_cohorts:
+    - cohort_id: 0
+      cohort_name: "trunk"
+      q42_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk"
+      instance_offset: 0
+      instance_count: 1
+      diameter_min_m: 0.45
+      diameter_max_m: 0.95
+      representative_diameter_m: 0.70
+      material_id: "eucalyptus_viminalis_ribbed_bark"
+      matter_id: 1001
+      flexural_rigidity_ei_n_m2: 53036465.24
+      structural_damping: 0.08
+      flags: 7   # bit0: wind_coupled | bit1: acoustic_emitter | bit2: thermal_active
+      semantic_instrument_uri: "did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1"
+    - cohort_id: 1
+      cohort_name: "primary_boughs"
+      q42_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:primary_boughs"
+      instance_offset: 1
+      instance_count: 7
+      diameter_min_m: 0.14
+      diameter_max_m: 0.45
+      representative_diameter_m: 0.24
+      material_id: "eucalyptus_viminalis_ribbed_bark"
+      matter_id: 1001
+      flexural_rigidity_ei_n_m2: 732870.73
+      structural_damping: 0.08
+      flags: 7
+      semantic_instrument_uri: "did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1"
+    - cohort_id: 2
+      cohort_name: "secondary_branches"
+      q42_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:secondary_branches"
+      instance_offset: 8
+      instance_count: 42
+      diameter_min_m: 0.035
+      diameter_max_m: 0.14
+      representative_diameter_m: 0.070
+      material_id: "eucalyptus_camaldulensis_smooth_bark"
+      matter_id: 1002
+      flexural_rigidity_ei_n_m2: 6364.3758
+      structural_damping: 0.065
+      flags: 7
+      semantic_instrument_uri: "did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1"
+    - cohort_id: 3
+      cohort_name: "twigs"
+      q42_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:twigs"
+      instance_offset: 50
+      instance_count: 380
+      diameter_min_m: 0.005
+      diameter_max_m: 0.035
+      representative_diameter_m: 0.014
+      material_id: "eucalyptus_camaldulensis_smooth_bark"
+      matter_id: 1002
+      flexural_rigidity_ei_n_m2: 10.183001
+      structural_damping: 0.065
+      flags: 7
+      semantic_instrument_uri: "did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1"
+    - cohort_id: 4
+      cohort_name: "foliar_canopy"
+      q42_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy"
+      instance_offset: 430
+      instance_count: 48000
+      diameter_min_m: 0.0004
+      diameter_max_m: 0.005
+      representative_diameter_m: 0.0016
+      material_id: "eucalyptus_glaucous_leaf_saponin"
+      matter_id: 1014
+      flexural_rigidity_ei_n_m2: 0.0001286796
+      structural_damping: 0.14
+      flags: 7
+      semantic_instrument_uri: "did:q42:qualia:instrument:foliar-flutter-qac-transducer:v1"
+
+  # Multi-scale meronymy spanning 10^2 m -> 10^-3 m -> 10^-6 m for Assistive Micro Lens uplift
+  meronymy_links:
+    - parent_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:v1"
+      child_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk"
+      relation: "hasStructuralPart"
+      scale_min_m: 0.45
+      scale_max_m: 100.0
+    - parent_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk"
+      child_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:primary_boughs"
+      relation: "hasStructuralPart"
+      scale_min_m: 0.14
+      scale_max_m: 20.0
+    - parent_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:primary_boughs"
+      child_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:secondary_branches"
+      relation: "hasStructuralPart"
+      scale_min_m: 0.035
+      scale_max_m: 8.0
+    - parent_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:secondary_branches"
+      child_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:twigs"
+      relation: "hasStructuralPart"
+      scale_min_m: 0.005
+      scale_max_m: 2.0
+    - parent_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:twigs"
+      child_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy"
+      relation: "hasStructuralPart"
+      scale_min_m: 0.0004
+      scale_max_m: 0.35
+    - parent_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy"
+      child_uri: "did:q42:ecopunk:micro-organism:tetragonula-carbonaria-forager:v1"
+      relation: "hostsMicroOrganism"
+      scale_min_m: 0.001
+      scale_max_m: 0.01
+    - parent_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk"
+      child_uri: "did:q42:ecopunk:micro-organism:bark-fissure-bryophyte-arthropod-guild:v1"
+      relation: "hostsMicroOrganism"
+      scale_min_m: 0.0005
+      scale_max_m: 0.015
+    - parent_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy"
+      child_uri: "did:q42:ecopunk:cellular:eucalyptus-saponin-wax-cuticle-stomata:v1"
+      relation: "hasCellularSample"
+      scale_min_m: 1.0e-6
+      scale_max_m: 2.0e-4
+
+  # Aero-acoustic coupling (.qac) driven by GPU foliar flutter kinetic energy (no static audio loops)
+  aero_acoustic_coupling:
+    predicate: "qrel:transducesWaveBetween"
+    source_driver_uri: "did:q42:ecopunk:field:cotter-bend-correlated-wind:v1"
+    target_qac_stream_uri: "did:q42:ecopunk:qac:eucalyptus-canopy-aero-rustle:v1"
+    transducer_kind: "gpu_foliar_flutter_and_woody_creak_qac_synthesis"
+    static_loop_prohibited: true
+    zero_cpu_readback_required: true
+    waveband_min_hz: 16.0
+    waveband_max_hz: 24000.0
+
+# =============================================================================
+# 3. Black vs. White Water Container / Vehicle Panel EngineeredTwin Benchmark
+# =============================================================================
+differential_solar_wind_thermal_benchmark:
+  "@id": "did:q42:ecopunk:engineered-twin:black-vs-white-solar-container-benchmark:v1"
+  "@type": "qdb:EngineeredTwin"
+  entity_kind: "EngineeredTwin"
+  manufactured_property_class: "CalibratedThermalTestVesselAndVehiclePanelPair"
+  zero_cpu_readback_required: true
+
+  solar_and_sky_environment:
+    waveband_profile: "BROADBAND_SOLAR_THERMAL"
+    waveband_profile_id: 0
+    incident_solar_w_m2: 1000.0
+    am15_band_irradiance_w_m2: [50.0, 140.0, 130.0, 200.0, 320.0, 160.0, 0.0, 0.0]
+    cos_solar_incidence: 1.0
+    ambient_temp_k: 293.15
+    sky_temp_k: 263.15
+    duration_s: 360.0
+    dt_s: 1.0
+
+  forced_convective_cooling:
+    formula: "H = h_c(u) * (T_s - T_a)"
+    wind_field_ref: "did:q42:ecopunk:field:cotter-bend-correlated-wind:v1"
+    hc_correlation: "h_c(u) = h_natural + c_forced * u^0.8"
+    h_natural_w_m2_k: 5.7
+    c_forced_w_m2_k_per_ms08: 5.4
+    still_air_h_conv_w_m2_k: 5.7
+    steady_breeze_3_2_ms_h_conv_w_m2_k: 19.4
+    gust_7_8_ms_h_conv_w_m2_k: 33.6
+
+  assemblies:
+    - assembly_id: "carbon_black_container"
+      panel_material_id: "carbon_black_enamel_panel"
+      panel_material_uri: "did:q42:ecopunk:material:carbon_black_enamel_panel:v1"
+      fluid_material_id: "clear_freshwater_river"
+      fluid_material_uri: "did:q42:ecopunk:material:clear_freshwater_river:v1"
+      panel_geometry:
+        thickness_m: 0.002
+        exposed_area_m2: 1.0
+        volume_m3: 0.002
+      interior_fluid_geometry:
+        thickness_m: 0.02
+        coupling_area_m2: 1.0
+        volume_m3: 0.02
+        h_internal_w_m2_k: 45.0
+      expected_wp_sota_12b_still_air_baseline:
+        panel_delta_t_k_min: 20.0
+        water_delta_t_k_min: 5.5
+    - assembly_id: "titanium_white_container"
+      panel_material_id: "titanium_white_enamel_panel"
+      panel_material_uri: "did:q42:ecopunk:material:titanium_white_enamel_panel:v1"
+      fluid_material_id: "clear_freshwater_river"
+      fluid_material_uri: "did:q42:ecopunk:material:clear_freshwater_river:v1"
+      panel_geometry:
+        thickness_m: 0.002
+        exposed_area_m2: 1.0
+        volume_m3: 0.002
+      interior_fluid_geometry:
+        thickness_m: 0.02
+        coupling_area_m2: 1.0
+        volume_m3: 0.02
+        h_internal_w_m2_k: 45.0
+      expected_wp_sota_12b_still_air_baseline:
+        panel_delta_t_k_max: 6.0
+        water_delta_t_k_max: 2.0
+
+  verification_assertions:
+    require_black_warmer_than_white_delta_t_ratio_min: 4.0
+    require_black_lwir_exitance_greater_than_white: true
+    require_wind_gust_reduces_panel_steady_state_temp: true
+    require_water_optical_ior_preserved: 1.333
+    require_conduction_pair_energy_residual_j_max: 1.0e-3
+
+# =============================================================================
+# 4. Frozen qhmc:OntologicalIndex Descriptor (Bridge §6.5 / WP-SOTA-13B)
+# =============================================================================
+ontological_index_preview:
+  "@context":
+    - "https://ns.civics.au/qualiadb/hmc-index#"
+    - "https://ns.civics.au/qualiadb/core#"
+  schema_version: 1
+  chronicle_did: "did:q42:ecopunk:chronicle:phase3-reference-vertical-slice:v1"
+  maturity_tier: "M2"
+  attested_solely_by_probabilistic_agent: false
+  uses_legacy_hex_color_fallback: false
+  empirical_citations:
+    - "WP-SOTA-12B accepted thermal-EMF GPU benchmark (etalon-render::spectral::matter64_emf)"
+    - "WP-SOTA-19 Phase 1 Ecopunk Hero Material Library (materials/hero_materials_m64_spectral.q42.yaml)"
+  entities:
+    - uri: "did:q42:ecopunk:place:phase3-reference-vertical-slice:v1"
+      kind: "STEP"
+      scale_min_m: 1.0e-6
+      scale_max_m: 100.0
+      cohort_ids: [0, 1, 2, 3, 4]
+    - uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:v1"
+      kind: "STEM-E"
+      scale_min_m: 1.0e-6
+      scale_max_m: 100.0
+      cohort_ids: [0, 1, 2, 3, 4]
+    - uri: "did:q42:ecopunk:engineered-twin:black-vs-white-solar-container-benchmark:v1"
+      kind: "EngineeredTwin"
+      scale_min_m: 1.0e-3
+      scale_max_m: 5.0
+      cohort_ids: []
+  meronymy_links:
+    - parent_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:v1"
+      child_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk"
+      relation: "hasStructuralPart"
+      scale_min_m: 0.45
+      scale_max_m: 100.0
+    - parent_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy"
+      child_uri: "did:q42:ecopunk:micro-organism:tetragonula-carbonaria-forager:v1"
+      relation: "hostsMicroOrganism"
+      scale_min_m: 0.001
+      scale_max_m: 0.01
+    - parent_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy"
+      child_uri: "did:q42:ecopunk:cellular:eucalyptus-saponin-wax-cuticle-stomata:v1"
+      relation: "hasCellularSample"
+      scale_min_m: 1.0e-6
+      scale_max_m: 2.0e-4
+  tier_chunk_table:
+    - uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:v1"
+      tier: 0
+      entry_key: "assets/vertical_slice/eucalyptus_viminalis_lod0.10d"
+      byte_offset: 0
+      byte_length: 0
+      sha256_hex: "0000000000000000000000000000000000000000000000000000000000000000"
+      status: "declarative_blueprint_awaiting_phase2_hmc_compile"
+  structural_cohorts:
+    - cohort_id: 0
+      q42_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk"
+      diameter_min_m: 0.45
+      diameter_max_m: 0.95
+      matter_id: 1001
+      semantic_instrument_uri: "did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1"
+    - cohort_id: 1
+      q42_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:primary_boughs"
+      diameter_min_m: 0.14
+      diameter_max_m: 0.45
+      matter_id: 1001
+      semantic_instrument_uri: "did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1"
+    - cohort_id: 2
+      q42_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:secondary_branches"
+      diameter_min_m: 0.035
+      diameter_max_m: 0.14
+      matter_id: 1002
+      semantic_instrument_uri: "did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1"
+    - cohort_id: 3
+      q42_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:twigs"
+      diameter_min_m: 0.005
+      diameter_max_m: 0.035
+      matter_id: 1002
+      semantic_instrument_uri: "did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1"
+    - cohort_id: 4
+      q42_uri: "did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy"
+      diameter_min_m: 0.0004
+      diameter_max_m: 0.005
+      matter_id: 1014
+      semantic_instrument_uri: "did:q42:qualia:instrument:foliar-flutter-qac-transducer:v1"
+  waveband_coverage:
+    - wave_domain: "electromagnetic-emf"
+      min_freq_hz: 2.1413747e+13   # 14.0 um LWIR
+      max_freq_hz: 1.0706873e+15   # 0.28 um UV
+      representation: "BROADBAND_SOLAR_THERMAL_8BAND_EMF"
+      provenance_uri: "did:q42:ecopunk:catalog:hero-materials-m64-spectral:v1"
+    - wave_domain: "mechanical-acoustic-qac"
+      min_freq_hz: 16.0
+      max_freq_hz: 24000.0
+      representation: "GPU_FOLIAR_FLUTTER_QAC_SPECTRUM"
+      provenance_uri: "did:q42:ecopunk:qac:eucalyptus-canopy-aero-rustle:v1"
+  transduction_links:
+    - emf_uri: "did:q42:ecopunk:field:cotter-bend-correlated-wind:v1"
+      qac_uri: "did:q42:ecopunk:qac:eucalyptus-canopy-aero-rustle:v1"
+      transducer_kind: "qrel:transducesWaveBetween:aero_mechanical_foliar_rustle"
+    - emf_uri: "did:q42:ecopunk:engineered-twin:black-vs-white-solar-container-benchmark:v1"
+      qac_uri: "did:q42:ecopunk:qac:thermal-convection-plume-microbarom:v1"
+      transducer_kind: "qrel:transducesWaveBetween:solar_thermal_lwir_and_convective_plume"
