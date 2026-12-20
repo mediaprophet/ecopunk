@@ -36,11 +36,18 @@ except ImportError as exc:  # pragma: no cover - fail closed if PyYAML missing
     sys.stderr.write(f"FAIL-CLOSED: PyYAML is required to parse .q42.yaml files: {exc}\n")
     sys.exit(2)
 
+try:
+    import rdflib
+except ImportError:  # pragma: no cover
+    rdflib = None  # type: ignore[assignment]
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MASTER_CATALOG_PATH = REPO_ROOT / "materials" / "hero_materials_m64_spectral.q42.yaml"
 FAMILIES_DIR = REPO_ROOT / "materials" / "families"
 MATERIALS_README_PATH = REPO_ROOT / "materials" / "README.md"
 VERTICAL_SLICE_PATH = REPO_ROOT / "vertical_slice" / "phase3_reference_vertical_slice.q42.yaml"
+HERO_MATERIALS_N3_PATH = REPO_ROOT / "materials" / "hero_materials_v19.n3"
+VERTICAL_SLICE_N3_PATH = REPO_ROOT / "vertical_slice" / "phase3_vertical_slice_v19.n3"
 
 MIN_HERO_MATERIALS = 30
 SPECTRAL_CONSERVATION_TOL = 1.0e-5
@@ -139,6 +146,7 @@ PROHIBITED_VOCAB_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("legacy-living-form", re.compile(r"\bliving\s+fo" + r"rm\b", re.IGNORECASE)),
     ("legacy-trueform", re.compile(r"\btrue" + r"form\b", re.IGNORECASE)),
     ("prohibited-owl-sameas", re.compile(r"owl:same" + r"As", re.IGNORECASE)),
+    ("prohibited-owl-thing", re.compile(r"owl:Th" + r"ing\b", re.IGNORECASE)),
     ("legacy-digital-twin", re.compile(r"\bdigital\s+tw" + r"in\b", re.IGNORECASE)),
     ("weaponized-kill-switch", re.compile(r"\bkill[-\s]swi" + r"tch\b", re.IGNORECASE)),
     ("weaponized-blast-radius", re.compile(r"\bblast\s+rad" + r"ius\b", re.IGNORECASE)),
@@ -800,9 +808,9 @@ def validate_vertical_slice(
             if wb.get("wave_domain") not in ("electromagnetic-emf", "mechanical-acoustic-qac"):
                 errors.append(f"{oi_ctx}.waveband_coverage[{i}]: invalid wave_domain '{wb.get('wave_domain')}'")
             fmin, fmax = wb.get("min_freq_hz"), wb.get("max_freq_hz")
-            if not _is_finite_number(fmin) or not _is_finite_number(fmax) or not (0.0 < float(fmin) < float(fmax)):
+            if not _is_finite_number(fmin) or not _is_finite_number(fmax) or not (0.0 <= float(fmin) <= float(fmax)):
                 errors.append(
-                    f"{oi_ctx}.waveband_coverage[{i}]: min_freq_hz/max_freq_hz must be finite positive floats with min < max (got {fmin!r}, {fmax!r})"
+                    f"{oi_ctx}.waveband_coverage[{i}]: min_freq_hz/max_freq_hz must be finite non-negative floats with 0.0 <= min <= max (got {fmin!r}, {fmax!r})"
                 )
 
     tlinks = oi.get("transduction_links")
@@ -826,18 +834,111 @@ def scan_prohibited_vocabulary(text: str, source_label: str, errors: list[str]) 
             )
 
 
-def run_negative_self_tests(master_doc: dict[str, Any], vs_doc: dict[str, Any]) -> tuple[int, list[str]]:
-    """Verify every fail-closed check genuinely rejects malformed synthetic inputs."""
+def validate_n3_exports(
+    master_doc: dict[str, Any],
+    vs_doc: dict[str, Any],
+    by_id: dict[str, dict[str, Any]],
+    errors: list[str],
+) -> dict[str, int]:
+    """Fail-closed verification of deterministic v1.9 Notation3 (.n3) exports, syntax, and triples."""
+    scripts_dir = str(Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    import export_v19_n3  # noqa: PLC0415
+
+    expected_map = {
+        HERO_MATERIALS_N3_PATH: export_v19_n3.render_hero_materials_n3(master_doc),
+        VERTICAL_SLICE_N3_PATH: export_v19_n3.render_vertical_slice_n3(vs_doc, by_id),
+    }
+
+    triple_counts: dict[str, int] = {}
+    required_prefixes = (
+        "https://ns.civics.au/qualiadb/core#",
+        "https://ns.civics.au/qualiadb/relations#",
+        "https://ns.civics.au/qualiadb/hmc-index#",
+        "https://ns.civics.au/qualiadb/semantic-instruments#",
+        "https://ns.civics.au/qualiadb/production#",
+        "https://ns.civics.au/qualia-poiesis/biosphere-techne#",
+        "https://ns.civics.au/etalon/compute#",
+        "https://ns.civics.au/anvil/hardware#",
+    )
+
+    for path, expected_text in expected_map.items():
+        rel = str(path.relative_to(REPO_ROOT))
+        if not path.is_file():
+            errors.append(f"n3_export[{rel}]: missing required v1.9 N3 export")
+            continue
+        actual_text = path.read_text(encoding="utf-8")
+        if actual_text != expected_text:
+            errors.append(
+                f"n3_export[{rel}]: non-deterministic drift vs scripts/export_v19_n3.py (run python3 scripts/export_v19_n3.py)"
+            )
+        scan_prohibited_vocabulary(actual_text, rel, errors)
+        for ns in required_prefixes:
+            if ns not in actual_text:
+                errors.append(f"n3_export[{rel}]: missing canonical v1.9 namespace '{ns}'")
+        if "PC-PAYDOWN-1.0" not in actual_text or "odrl:hasPolicy" not in actual_text:
+            errors.append(f"n3_export[{rel}]: missing PC-PAYDOWN-1.0 / odrl:hasPolicy triples")
+
+        if rdflib is not None:
+            g = rdflib.Graph()
+            try:
+                g.parse(data=actual_text, format="n3")
+            except Exception as exc:  # pragma: no cover - fail closed on syntax error
+                errors.append(f"n3_export[{rel}]: rdflib N3 parse error: {exc}")
+            else:
+                triple_counts[rel] = len(g)
+                if len(g) == 0:
+                    errors.append(f"n3_export[{rel}]: parsed 0 triples")
+
+    # Verify all 32 material DIDs appear in hero_materials_v19.n3
+    if HERO_MATERIALS_N3_PATH.is_file():
+        mat_n3 = HERO_MATERIALS_N3_PATH.read_text(encoding="utf-8")
+        for mid, mat in by_id.items():
+            if f"<{mat['@id']}>" not in mat_n3:
+                errors.append(f"n3_export[hero_materials_v19.n3]: missing material node '{mid}' (<{mat['@id']}>)")
+
+    # Verify key vertical slice predicates appear in phase3_vertical_slice_v19.n3
+    if VERTICAL_SLICE_N3_PATH.is_file():
+        vs_n3 = VERTICAL_SLICE_N3_PATH.read_text(encoding="utf-8")
+        for token in (
+            "qdb:CharacterizedPlace",
+            "qdb:CharacterizedForm",
+            "qdb:EngineeredTwin",
+            "qhmc:StructuralCohortSelector",
+            "qrel:hasStructuralPart",
+            "qrel:hostsMicroOrganism",
+            "qrel:hasCellularSample",
+            "qrel:transducesWaveBetween",
+            "qinst:SemanticInstrument rdfs:subClassOf si:SemanticInstrument",
+        ):
+            if token not in vs_n3:
+                errors.append(f"n3_export[phase3_vertical_slice_v19.n3]: missing required v1.9 construct '{token}'")
+
+    return triple_counts
+
+
+def run_negative_self_tests(master_doc: dict[str, Any], vs_doc: dict[str, Any]) -> tuple[int, int, list[str]]:
+    """Verify fail-closed rejection on malformed inputs AND positive DC 0.0 Hz allowance."""
     failures: list[str] = []
-    executed = 0
+    negative_executed = 0
+    positive_executed = 0
 
     def expect_reject(name: str, fn: Any) -> None:
-        nonlocal executed
-        executed += 1
+        nonlocal negative_executed
+        negative_executed += 1
         errs: list[str] = []
         fn(errs)
         if not errs:
             failures.append(f"SELF-TEST FAILED: '{name}' was NOT rejected fail-closed!")
+
+    def expect_accept(name: str, fn: Any) -> None:
+        nonlocal positive_executed
+        positive_executed += 1
+        errs: list[str] = []
+        fn(errs)
+        if errs:
+            failures.append(f"SELF-TEST FAILED: '{name}' unexpectedly rejected: {errs}")
 
     # 1. < 30 materials
     doc_short = copy.deepcopy(master_doc)
@@ -902,21 +1003,58 @@ def run_negative_self_tests(master_doc: dict[str, Any], vs_doc: dict[str, Any]) 
     vs_str_freq["ontological_index_preview"]["waveband_coverage"][0]["min_freq_hz"] = "2.1413747e13"
     expect_reject("vertical_slice_stringified_waveband_freq", lambda e: validate_vertical_slice(vs_str_freq, by_id, e))
 
-    # 13. Stringified YAML 1.1 entities scale_max_m literal must reject fail-closed
+    # 13. Negative waveband_coverage frequency must reject fail-closed
+    vs_neg_freq = copy.deepcopy(vs_doc)
+    vs_neg_freq["ontological_index_preview"]["waveband_coverage"][0]["min_freq_hz"] = -1.0
+    expect_reject("vertical_slice_negative_waveband_freq", lambda e: validate_vertical_slice(vs_neg_freq, by_id, e))
+
+    # 14. Inverted waveband_coverage frequency (min > max) must reject fail-closed
+    vs_inv_freq = copy.deepcopy(vs_doc)
+    vs_inv_freq["ontological_index_preview"]["waveband_coverage"][1]["min_freq_hz"] = 500.0
+    vs_inv_freq["ontological_index_preview"]["waveband_coverage"][1]["max_freq_hz"] = 100.0
+    expect_reject("vertical_slice_inverted_waveband_freq", lambda e: validate_vertical_slice(vs_inv_freq, by_id, e))
+
+    # 15. Stringified YAML 1.1 entities scale_max_m literal must reject fail-closed
     vs_str_scale = copy.deepcopy(vs_doc)
     vs_str_scale["ontological_index_preview"]["entities"][0]["scale_max_m"] = "1.0e2"
     expect_reject("vertical_slice_stringified_entity_scale", lambda e: validate_vertical_slice(vs_str_scale, by_id, e))
 
-    # 14. Missing frozen Bridge §6.5 ontological_index_preview key must reject fail-closed
+    # 16. Missing frozen Bridge §6.5 ontological_index_preview key must reject fail-closed
     vs_missing_s65 = copy.deepcopy(vs_doc)
     del vs_missing_s65["ontological_index_preview"]["transduction_links"]
     expect_reject("vertical_slice_missing_s65_key", lambda e: validate_vertical_slice(vs_missing_s65, by_id, e))
 
-    # 15. Vocabulary firewall catches prohibited phrases
+    # 17. Positive DC 0.0 Hz magnetometer waveband allowance (anvil-core / etalon-sense-core parity)
+    vs_dc_mag = copy.deepcopy(vs_doc)
+    vs_dc_mag["ontological_index_preview"]["waveband_coverage"].append(
+        {
+            "wave_domain": "electromagnetic-emf",
+            "min_freq_hz": 0.0,
+            "max_freq_hz": 100.0,
+            "representation": "GEOMAGNETIC_DC_ELF_VECTOR",
+            "provenance_uri": "did:q42:ecopunk:sensor:geomagnetic-inclination:v1",
+        }
+    )
+    expect_accept("vertical_slice_dc_0hz_magnetometer_band", lambda e: validate_vertical_slice(vs_dc_mag, by_id, e))
+
+    vs_dc_point = copy.deepcopy(vs_doc)
+    vs_dc_point["ontological_index_preview"]["waveband_coverage"].append(
+        {
+            "wave_domain": "electromagnetic-emf",
+            "min_freq_hz": 0.0,
+            "max_freq_hz": 0.0,
+            "representation": "GEOMAGNETIC_STATIC_DC_FIELD",
+            "provenance_uri": "did:q42:ecopunk:sensor:geomagnetic-static:v1",
+        }
+    )
+    expect_accept("vertical_slice_dc_0hz_point_band", lambda e: validate_vertical_slice(vs_dc_point, by_id, e))
+
+    # 18. Vocabulary firewall catches prohibited phrases including owl:sameAs and owl:Thing
     for bad_sample in (
         "self-" + "sovereign identity",
         "legacy 3D " + "Asset bundle",
         "owl:same" + "As link",
+        "a owl:Th" + "ing .",
         "living digital " + "twin tree",
         "emergency kill-" + "switch",
     ):
@@ -925,15 +1063,15 @@ def run_negative_self_tests(master_doc: dict[str, Any], vs_doc: dict[str, Any]) 
             lambda e, s=bad_sample: scan_prohibited_vocabulary(s, "synthetic", e),
         )
 
-    return executed, failures
+    return negative_executed, positive_executed, failures
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fail-closed validator for Ecopunk WP-SOTA-19 Phase 1.")
+    parser = argparse.ArgumentParser(description="Fail-closed validator for Ecopunk WP-SOTA-19 Phase 1 & 1b.")
     parser.add_argument(
         "--self-test",
         action="store_true",
-        help="Also execute built-in negative adversarial self-tests proving every gate fails closed.",
+        help="Also execute built-in adversarial negative & positive DC 0.0 Hz self-tests.",
     )
     args = parser.parse_args()
 
@@ -954,6 +1092,7 @@ def main() -> int:
     by_id = validate_catalog(master_doc, errors)
     validate_family_json_parity(master_doc, by_id, errors)
     validate_vertical_slice(vs_doc, by_id, errors)
+    n3_triples = validate_n3_exports(master_doc, vs_doc, by_id, errors)
 
     # Vocabulary firewall across all authored deliverables
     scan_prohibited_vocabulary(master_text, str(MASTER_CATALOG_PATH.relative_to(REPO_ROOT)), errors)
@@ -971,9 +1110,10 @@ def main() -> int:
             errors,
         )
 
-    self_test_count = 0
+    neg_count = 0
+    pos_count = 0
     if args.self_test:
-        self_test_count, st_failures = run_negative_self_tests(master_doc, vs_doc)
+        neg_count, pos_count, st_failures = run_negative_self_tests(master_doc, vs_doc)
         errors.extend(st_failures)
 
     if errors:
@@ -990,15 +1130,18 @@ def main() -> int:
         t = m["commons_maturity"]["maturity_tier"]
         tier_counts[t] = tier_counts.get(t, 0) + 1
 
-    print("PASS: WP-SOTA-19 Phase 1 Ecopunk Hero Material Library & Phase 3 Vertical Slice validated 100%.")
+    print("PASS: WP-SOTA-19 Phase 1 & 1b Ecopunk Hero Material Library, Vertical Slice & v1.9 N3 Exports validated 100%.")
     print(f"  Materials validated : {len(by_id)} (minimum required: {MIN_HERO_MATERIALS})")
     print(f"  Families ({len(fam_counts)})        : " + ", ".join(f"{k}={v}" for k, v in sorted(fam_counts.items())))
     print(f"  Maturity tiers      : " + ", ".join(f"{k}={v}" for k, v in sorted(tier_counts.items())))
     print(f"  Spectral tolerance  : |rho + tau + alpha - 1.0| < {SPECTRAL_CONSERVATION_TOL:.1e} (8 bands)")
     print(f"  Kirchhoff tolerance : |eps_lwir - alpha_7| <= {KIRCHHOFF_PARITY_TOL:.1e}")
     print(f"  Vertical slice      : {VERTICAL_SLICE_PATH.relative_to(REPO_ROOT)} (5 EI~r^4 cohorts + Black vs White benchmark + §6.5 OntologicalIndex)")
+    if n3_triples:
+        n3_summary = ", ".join(f"{k}={v} triples" for k, v in sorted(n3_triples.items()))
+        print(f"  v1.9 N3 exports     : {n3_summary} (total={sum(n3_triples.values())} triples, byte-identical)")
     if args.self_test:
-        print(f"  Adversarial self-test: {self_test_count}/{self_test_count} negative fail-closed gates verified REJECT.")
+        print(f"  Adversarial self-test: {neg_count}/{neg_count} negative fail-closed gates REJECT + {pos_count}/{pos_count} DC 0.0 Hz positive gates PASS.")
     return 0
 
 

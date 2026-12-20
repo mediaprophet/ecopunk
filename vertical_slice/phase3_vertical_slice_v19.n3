@@ -1,0 +1,337 @@
+# Copyright (c) 2026 Timothy Charles Holborn.
+# License: Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+#          aligned with mediaprophet/license PC-PAYDOWN-1.0 (free for natural persons;
+#          perpetual fees prohibited).
+# Generated deterministically by scripts/export_v19_n3.py — DO NOT EDIT BY HAND.
+
+@prefix qdb:     <https://ns.civics.au/qualiadb/core#> .
+@prefix qfmt:    <https://ns.civics.au/qualiadb/formats#> .
+@prefix webizen: <https://ns.civics.au/webizen/fiduciary#> .
+@prefix qrel:    <https://ns.civics.au/qualiadb/relations#> .
+@prefix qctx:    <https://ns.civics.au/qualiadb/infosphere-layers#> .
+@prefix qqualia: <https://ns.civics.au/qualiadb/relational-qualia#> .
+@prefix qjur:    <https://ns.civics.au/qualiadb/jurisprudence#> .
+@prefix qtool:   <https://ns.civics.au/qualiadb/tool-modality#> .
+@prefix poiesis: <https://ns.civics.au/qualia-poiesis/biosphere-techne#> .
+@prefix qinst:   <https://ns.civics.au/qualiadb/semantic-instruments#> .
+@prefix etalon:  <https://ns.civics.au/etalon/compute#> .
+@prefix anvil:   <https://ns.civics.au/anvil/hardware#> .
+@prefix qhmc:    <https://ns.civics.au/qualiadb/hmc-index#> .
+@prefix qstream: <https://ns.civics.au/qualiadb/adaptive-streaming#> .
+@prefix qprod:   <https://ns.civics.au/qualiadb/production#> .
+@prefix qlex:    <https://ns.civics.au/qualiadb/lexicon#> .
+@prefix vibe:    <https://ns.civics.au/vibescript/runtime#> .
+@prefix si:      <https://ns.webizen.org/semantic-instrument/> .
+@prefix pc:      <https://ns.webcivics.net/permissive-commons/> .
+@prefix civics:  <https://ns.webcivics.net/civics#> .
+@prefix odrl:    <http://www.w3.org/ns/odrl/2/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0>
+    a odrl:Policy, qtool:PurposeLimitationCharter ;
+    rdfs:label "Permissive Commons Finite-Recoupment Commercial Policy (PC-PAYDOWN-1.0)" ;
+    pc:licenceClass "PC-PAYDOWN-1.0" ;
+    pc:spdxBaseNotice "CC-BY-NC-ND-4.0" ;
+    pc:perpetualFeesProhibited true ;
+    pc:freeForNaturalPersons true ;
+    pc:nonCommercialCivicsFree true ;
+    pc:offlineZeroCostForNaturalPersons true ;
+    pc:finiteRecoupmentUnit civics:SemanticUnit ;
+    prov:wasAttributedTo <did:q42:person:timothy-holborn> .
+
+qinst:SemanticInstrument rdfs:subClassOf si:SemanticInstrument .
+qprod:M0AgentSeededProvisionalSketch rdfs:subClassOf qprod:CommonsMaturityTier .
+qprod:M1StructurallyAndCohortParameterized rdfs:subClassOf qprod:CommonsMaturityTier .
+qprod:M2PhysicsAndPhenomenonCoupled rdfs:subClassOf qprod:CommonsMaturityTier .
+qprod:M3SpecialistAndCommunityAttestedBenchmark rdfs:subClassOf qprod:CommonsMaturityTier .
+
+<did:q42:ecopunk:place:phase3-reference-vertical-slice:v1>
+    a qdb:CharacterizedPlace ;
+    rdfs:label "Phase 3 Reference Vertical Slice — Multi-Cohort Eucalyptus STEM-E & Differential Solar-Wind Thermal EngineeredTwin Benchmark" ;
+    qprod:workPacket "WP-SOTA-19" ;
+    qprod:placeKind "STEP" ;
+    qdb:geodeticCrs "EPSG:7844 (GDA2020) / AHD" ;
+    qdb:siteName "Cotter Bend Riparian Bench (Reference Characterization Study Site)" ;
+    qdb:latitudeDeg "-35.3248"^^xsd:double ;
+    qdb:longitudeDeg "148.9412"^^xsd:double ;
+    qdb:elevationAhdM "472.0"^^xsd:double ;
+    qrel:hasTerrainSubstrateMaterial <did:q42:ecopunk:material:cotter_granodiorite_weathered:v1>, <did:q42:ecopunk:material:river_quartzite_cobble:v1>, <did:q42:ecopunk:material:wet_riverbed_silt_clay:v1>, <did:q42:ecopunk:material:eucalypt_dry_leaf_litter:v1>, <did:q42:ecopunk:material:damp_riparian_humus:v1>, <did:q42:ecopunk:material:clear_freshwater_river:v1> ;
+    qrel:containsCharacterizedForm <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:v1> ;
+    qrel:containsEngineeredTwin <did:q42:ecopunk:engineered-twin:black-vs-white-solar-container-benchmark:v1> ;
+    qrel:governedByWindField <did:q42:ecopunk:field:cotter-bend-correlated-wind:v1> ;
+    qhmc:hasOntologicalIndex <did:q42:ecopunk:chronicle:phase3-reference-vertical-slice:v1> ;
+    odrl:hasPolicy <https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0> ;
+    prov:wasAttributedTo <did:q42:person:timothy-holborn> .
+
+<did:q42:ecopunk:field:cotter-bend-correlated-wind:v1>
+    a qdb:CorrelatedWindField ;
+    etalon:zeroCpuReadbackRequired true ;
+    etalon:ambientTempK "293.15"^^xsd:double ;
+    etalon:relativeHumidity "0.48"^^xsd:double ;
+    etalon:gridResolutionCsv "64,64,32,0" ;
+    etalon:hasDirectionEnvelope <did:q42:ecopunk:wind-envelope:steady_riparian_breeze:v1>, <did:q42:ecopunk:wind-envelope:advecting_katabatic_gust_pulse:v1> ;
+    qrel:transducesWaveBetween <did:q42:ecopunk:qac:eucalyptus-canopy-aero-rustle:v1> ;
+    odrl:hasPolicy <https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0> ;
+    prov:wasAttributedTo <did:q42:person:timothy-holborn> .
+
+<did:q42:ecopunk:wind-envelope:steady_riparian_breeze:v1>
+    a etalon:InstructiveDirectionEnvelope ;
+    skos:prefLabel "steady_riparian_breeze" ;
+    etalon:envelopeMode "aura" ;
+    etalon:windVectorAndGustCsv "3.2,0.6,0,-18" ;
+    etalon:timeBoundsAndPhaseCsv "0,600,0.18,0.05" .
+
+<did:q42:ecopunk:wind-envelope:advecting_katabatic_gust_pulse:v1>
+    a etalon:InstructiveDirectionEnvelope ;
+    skos:prefLabel "advecting_katabatic_gust_pulse" ;
+    etalon:envelopeMode "pulse" ;
+    etalon:windVectorAndGustCsv "7.8,1.4,-0.3,-64" ;
+    etalon:timeBoundsAndPhaseCsv "12,8,0.36,0.12" .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:v1>
+    a qdb:CharacterizedForm, poiesis:BiosphereOrganism ;
+    rdfs:label "Ribbon Gum / Manna Gum (Riparian Mature Specimen)" ;
+    poiesis:taxonScientificName "Eucalyptus viminalis" ;
+    qprod:entityKind "STEM-E" ;
+    poiesis:heightM "28.5"^^xsd:double ;
+    poiesis:crownRadiusM "9.2"^^xsd:double ;
+    qhmc:scaleMinM "1e-06"^^xsd:double ;
+    qhmc:scaleMaxM "100.0"^^xsd:double ;
+    qrel:hasFoliarBiochemicalProfile <did:q42:ecopunk:material:eucalyptus_glaucous_leaf_saponin:v1> ;
+    poiesis:biochemicalMarkerId 42 ;
+    poiesis:stomatalConductanceMolM2S "0.24"^^xsd:double ;
+    qhmc:hasStructuralCohort <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk>, <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:primary_boughs>, <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:secondary_branches>, <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:twigs>, <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy> ;
+    qrel:coupledToWindField <did:q42:ecopunk:field:cotter-bend-correlated-wind:v1> ;
+    qrel:transducesWaveBetween <did:q42:ecopunk:qac:eucalyptus-canopy-aero-rustle:v1> ;
+    odrl:hasPolicy <https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0> ;
+    prov:wasAttributedTo <did:q42:person:timothy-holborn> .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk>
+    a qhmc:StructuralCohortSelector ;
+    skos:prefLabel "trunk" ;
+    qhmc:cohortId 0 ;
+    etalon:instanceOffset 0 ;
+    etalon:instanceCount 1 ;
+    qhmc:diameterMinM "0.45"^^xsd:double ;
+    qhmc:diameterMaxM "0.95"^^xsd:double ;
+    qhmc:representativeDiameterM "0.7"^^xsd:double ;
+    etalon:numericMatterId 1001 ;
+    etalon:flexuralRigidityEiNM2 "53036465.24"^^xsd:double ;
+    etalon:structuralDamping "0.08"^^xsd:double ;
+    etalon:cohortFlags 7 ;
+    qrel:usesWaveMatterProfile <did:q42:ecopunk:material:eucalyptus_viminalis_ribbed_bark:v1> ;
+    qinst:drivenByInstrument <did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1> .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:primary_boughs>
+    a qhmc:StructuralCohortSelector ;
+    skos:prefLabel "primary_boughs" ;
+    qhmc:cohortId 1 ;
+    etalon:instanceOffset 1 ;
+    etalon:instanceCount 7 ;
+    qhmc:diameterMinM "0.14"^^xsd:double ;
+    qhmc:diameterMaxM "0.45"^^xsd:double ;
+    qhmc:representativeDiameterM "0.24"^^xsd:double ;
+    etalon:numericMatterId 1001 ;
+    etalon:flexuralRigidityEiNM2 "732870.73"^^xsd:double ;
+    etalon:structuralDamping "0.08"^^xsd:double ;
+    etalon:cohortFlags 7 ;
+    qrel:usesWaveMatterProfile <did:q42:ecopunk:material:eucalyptus_viminalis_ribbed_bark:v1> ;
+    qinst:drivenByInstrument <did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1> .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:secondary_branches>
+    a qhmc:StructuralCohortSelector ;
+    skos:prefLabel "secondary_branches" ;
+    qhmc:cohortId 2 ;
+    etalon:instanceOffset 8 ;
+    etalon:instanceCount 42 ;
+    qhmc:diameterMinM "0.035"^^xsd:double ;
+    qhmc:diameterMaxM "0.14"^^xsd:double ;
+    qhmc:representativeDiameterM "0.07"^^xsd:double ;
+    etalon:numericMatterId 1002 ;
+    etalon:flexuralRigidityEiNM2 "6364.3758"^^xsd:double ;
+    etalon:structuralDamping "0.065"^^xsd:double ;
+    etalon:cohortFlags 7 ;
+    qrel:usesWaveMatterProfile <did:q42:ecopunk:material:eucalyptus_camaldulensis_smooth_bark:v1> ;
+    qinst:drivenByInstrument <did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1> .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:twigs>
+    a qhmc:StructuralCohortSelector ;
+    skos:prefLabel "twigs" ;
+    qhmc:cohortId 3 ;
+    etalon:instanceOffset 50 ;
+    etalon:instanceCount 380 ;
+    qhmc:diameterMinM "0.005"^^xsd:double ;
+    qhmc:diameterMaxM "0.035"^^xsd:double ;
+    qhmc:representativeDiameterM "0.014"^^xsd:double ;
+    etalon:numericMatterId 1002 ;
+    etalon:flexuralRigidityEiNM2 "10.183001"^^xsd:double ;
+    etalon:structuralDamping "0.065"^^xsd:double ;
+    etalon:cohortFlags 7 ;
+    qrel:usesWaveMatterProfile <did:q42:ecopunk:material:eucalyptus_camaldulensis_smooth_bark:v1> ;
+    qinst:drivenByInstrument <did:q42:qualia:instrument:euler-bernoulli-cohort-compute:v1> .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy>
+    a qhmc:StructuralCohortSelector ;
+    skos:prefLabel "foliar_canopy" ;
+    qhmc:cohortId 4 ;
+    etalon:instanceOffset 430 ;
+    etalon:instanceCount 48000 ;
+    qhmc:diameterMinM "0.0004"^^xsd:double ;
+    qhmc:diameterMaxM "0.005"^^xsd:double ;
+    qhmc:representativeDiameterM "0.0016"^^xsd:double ;
+    etalon:numericMatterId 1014 ;
+    etalon:flexuralRigidityEiNM2 "0.0001286796"^^xsd:double ;
+    etalon:structuralDamping "0.14"^^xsd:double ;
+    etalon:cohortFlags 7 ;
+    qrel:usesWaveMatterProfile <did:q42:ecopunk:material:eucalyptus_glaucous_leaf_saponin:v1> ;
+    qinst:drivenByInstrument <did:q42:qualia:instrument:foliar-flutter-qac-transducer:v1> .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:v1> qrel:hasStructuralPart <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk> .
+<did:q42:ecopunk:meronymy:eucalyptus-viminalis-riparian-01:edge-0>
+    a qhmc:MeronymyEdge ;
+    qhmc:parentEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:v1> ;
+    qhmc:childEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk> ;
+    qhmc:meronymyRelation qrel:hasStructuralPart ;
+    qhmc:scaleMinM "0.45"^^xsd:double ;
+    qhmc:scaleMaxM "100.0"^^xsd:double .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk> qrel:hasStructuralPart <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:primary_boughs> .
+<did:q42:ecopunk:meronymy:eucalyptus-viminalis-riparian-01:edge-1>
+    a qhmc:MeronymyEdge ;
+    qhmc:parentEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk> ;
+    qhmc:childEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:primary_boughs> ;
+    qhmc:meronymyRelation qrel:hasStructuralPart ;
+    qhmc:scaleMinM "0.14"^^xsd:double ;
+    qhmc:scaleMaxM "20.0"^^xsd:double .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:primary_boughs> qrel:hasStructuralPart <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:secondary_branches> .
+<did:q42:ecopunk:meronymy:eucalyptus-viminalis-riparian-01:edge-2>
+    a qhmc:MeronymyEdge ;
+    qhmc:parentEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:primary_boughs> ;
+    qhmc:childEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:secondary_branches> ;
+    qhmc:meronymyRelation qrel:hasStructuralPart ;
+    qhmc:scaleMinM "0.035"^^xsd:double ;
+    qhmc:scaleMaxM "8.0"^^xsd:double .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:secondary_branches> qrel:hasStructuralPart <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:twigs> .
+<did:q42:ecopunk:meronymy:eucalyptus-viminalis-riparian-01:edge-3>
+    a qhmc:MeronymyEdge ;
+    qhmc:parentEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:secondary_branches> ;
+    qhmc:childEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:twigs> ;
+    qhmc:meronymyRelation qrel:hasStructuralPart ;
+    qhmc:scaleMinM "0.005"^^xsd:double ;
+    qhmc:scaleMaxM "2.0"^^xsd:double .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:twigs> qrel:hasStructuralPart <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy> .
+<did:q42:ecopunk:meronymy:eucalyptus-viminalis-riparian-01:edge-4>
+    a qhmc:MeronymyEdge ;
+    qhmc:parentEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:twigs> ;
+    qhmc:childEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy> ;
+    qhmc:meronymyRelation qrel:hasStructuralPart ;
+    qhmc:scaleMinM "0.0004"^^xsd:double ;
+    qhmc:scaleMaxM "0.35"^^xsd:double .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy> qrel:hostsMicroOrganism <did:q42:ecopunk:micro-organism:tetragonula-carbonaria-forager:v1> .
+<did:q42:ecopunk:meronymy:eucalyptus-viminalis-riparian-01:edge-5>
+    a qhmc:MeronymyEdge ;
+    qhmc:parentEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy> ;
+    qhmc:childEntity <did:q42:ecopunk:micro-organism:tetragonula-carbonaria-forager:v1> ;
+    qhmc:meronymyRelation qrel:hostsMicroOrganism ;
+    qhmc:scaleMinM "0.001"^^xsd:double ;
+    qhmc:scaleMaxM "0.01"^^xsd:double .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk> qrel:hostsMicroOrganism <did:q42:ecopunk:micro-organism:bark-fissure-bryophyte-arthropod-guild:v1> .
+<did:q42:ecopunk:meronymy:eucalyptus-viminalis-riparian-01:edge-6>
+    a qhmc:MeronymyEdge ;
+    qhmc:parentEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:trunk> ;
+    qhmc:childEntity <did:q42:ecopunk:micro-organism:bark-fissure-bryophyte-arthropod-guild:v1> ;
+    qhmc:meronymyRelation qrel:hostsMicroOrganism ;
+    qhmc:scaleMinM "0.0005"^^xsd:double ;
+    qhmc:scaleMaxM "0.015"^^xsd:double .
+
+<did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy> qrel:hasCellularSample <did:q42:ecopunk:cellular:eucalyptus-saponin-wax-cuticle-stomata:v1> .
+<did:q42:ecopunk:meronymy:eucalyptus-viminalis-riparian-01:edge-7>
+    a qhmc:MeronymyEdge ;
+    qhmc:parentEntity <did:q42:ecopunk:stem-e:eucalyptus-viminalis-riparian-01:cohort:foliar_canopy> ;
+    qhmc:childEntity <did:q42:ecopunk:cellular:eucalyptus-saponin-wax-cuticle-stomata:v1> ;
+    qhmc:meronymyRelation qrel:hasCellularSample ;
+    qhmc:scaleMinM "1e-06"^^xsd:double ;
+    qhmc:scaleMaxM "0.0002"^^xsd:double .
+
+<did:q42:ecopunk:qac:eucalyptus-canopy-aero-rustle:v1>
+    a qhmc:WavebandCoverageDescriptor, etalon:AeroAcousticQacStream ;
+    qhmc:transducerKind "gpu_foliar_flutter_and_woody_creak_qac_synthesis" ;
+    etalon:staticLoopProhibited true ;
+    etalon:zeroCpuReadbackRequired true ;
+    qhmc:minFreqHz "16.0"^^xsd:double ;
+    qhmc:maxFreqHz "24000.0"^^xsd:double .
+
+<did:q42:ecopunk:engineered-twin:black-vs-white-solar-container-benchmark:v1>
+    a qdb:EngineeredTwin ;
+    rdfs:label "CalibratedThermalTestVesselAndVehiclePanelPair" ;
+    qprod:entityKind "EngineeredTwin" ;
+    etalon:zeroCpuReadbackRequired true ;
+    etalon:incidentSolarWM2 "1000.0"^^xsd:double ;
+    etalon:ambientTempK "293.15"^^xsd:double ;
+    etalon:skyTempK "263.15"^^xsd:double ;
+    etalon:convectiveCoolingFormula "H = h_c(u) * (T_s - T_a)" ;
+    etalon:stillAirHConvWM2K "5.7"^^xsd:double ;
+    etalon:steadyBreezeHConvWM2K "19.4"^^xsd:double ;
+    etalon:gustHConvWM2K "33.6"^^xsd:double ;
+    qrel:coupledToWindField <did:q42:ecopunk:field:cotter-bend-correlated-wind:v1> ;
+    qrel:hasAssembly <did:q42:ecopunk:engineered-twin:assembly:carbon_black_container:v1>, <did:q42:ecopunk:engineered-twin:assembly:titanium_white_container:v1> ;
+    odrl:hasPolicy <https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0> ;
+    prov:wasAttributedTo <did:q42:person:timothy-holborn> .
+
+<did:q42:ecopunk:engineered-twin:assembly:carbon_black_container:v1>
+    a qdb:EngineeredTwin ;
+    skos:prefLabel "carbon_black_container" ;
+    qrel:usesPanelMaterial <did:q42:ecopunk:material:carbon_black_enamel_panel:v1> ;
+    qrel:usesContainedFluidMaterial <did:q42:ecopunk:material:clear_freshwater_river:v1> ;
+    etalon:panelThicknessM "0.002"^^xsd:double ;
+    etalon:panelExposedAreaM2 "1.0"^^xsd:double ;
+    etalon:fluidVolumeM3 "0.02"^^xsd:double ;
+    etalon:internalConductionHWM2K "45.0"^^xsd:double .
+
+<did:q42:ecopunk:engineered-twin:assembly:titanium_white_container:v1>
+    a qdb:EngineeredTwin ;
+    skos:prefLabel "titanium_white_container" ;
+    qrel:usesPanelMaterial <did:q42:ecopunk:material:titanium_white_enamel_panel:v1> ;
+    qrel:usesContainedFluidMaterial <did:q42:ecopunk:material:clear_freshwater_river:v1> ;
+    etalon:panelThicknessM "0.002"^^xsd:double ;
+    etalon:panelExposedAreaM2 "1.0"^^xsd:double ;
+    etalon:fluidVolumeM3 "0.02"^^xsd:double ;
+    etalon:internalConductionHWM2K "45.0"^^xsd:double .
+
+<did:q42:ecopunk:chronicle:phase3-reference-vertical-slice:v1>
+    a qhmc:OntologicalIndex, qdb:ChronicleContainer ;
+    qhmc:schemaVersion 1 ;
+    qprod:hasMaturityTier qprod:M2PhysicsAndPhenomenonCoupled ;
+    qprod:maturityTierCode "M2" ;
+    qprod:attestedSolelyByProbabilisticAgent false ;
+    qprod:usesLegacyHexColorFallback false ;
+    qhmc:hasWavebandCoverage <did:q42:ecopunk:waveband-coverage:phase3-vertical-slice:0>, <did:q42:ecopunk:waveband-coverage:phase3-vertical-slice:1> ;
+    odrl:hasPolicy <https://ns.webcivics.net/permissive-commons/policy/PC-PAYDOWN-1.0> ;
+    prov:wasAttributedTo <did:q42:person:timothy-holborn> .
+
+<did:q42:ecopunk:waveband-coverage:phase3-vertical-slice:0>
+    a qhmc:WavebandCoverageDescriptor ;
+    qhmc:waveDomain "electromagnetic-emf" ;
+    qhmc:minFreqHz "2.1413747e+13"^^xsd:double ;
+    qhmc:maxFreqHz "1.0706873e+15"^^xsd:double ;
+    qhmc:representation "BROADBAND_SOLAR_THERMAL_8BAND_EMF" ;
+    prov:wasDerivedFrom <did:q42:ecopunk:catalog:hero-materials-m64-spectral:v1> .
+
+<did:q42:ecopunk:waveband-coverage:phase3-vertical-slice:1>
+    a qhmc:WavebandCoverageDescriptor ;
+    qhmc:waveDomain "mechanical-acoustic-qac" ;
+    qhmc:minFreqHz "16.0"^^xsd:double ;
+    qhmc:maxFreqHz "24000.0"^^xsd:double ;
+    qhmc:representation "GPU_FOLIAR_FLUTTER_QAC_SPECTRUM" ;
+    prov:wasDerivedFrom <did:q42:ecopunk:qac:eucalyptus-canopy-aero-rustle:v1> .
+
+<did:q42:ecopunk:field:cotter-bend-correlated-wind:v1> qrel:transducesWaveBetween <did:q42:ecopunk:qac:eucalyptus-canopy-aero-rustle:v1> .
+<did:q42:ecopunk:engineered-twin:black-vs-white-solar-container-benchmark:v1> qrel:transducesWaveBetween <did:q42:ecopunk:qac:thermal-convection-plume-microbarom:v1> .
